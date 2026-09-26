@@ -30,6 +30,8 @@
 - **`RETRIEVAL_MODE` flag (Hr 8 — the one that matters):** `src/config.py` — `vector` / `hybrid` / `hybrid_rerank` / `hybrid_rerank_cohere`, resolved as explicit argument > env var > default, with a cached factory so each stack is built once per process. Threaded end to end: `ask(query, mode=...)`, `Answer.retrieval_config` records the stack that actually ran, `Answer.retrieval_score` carries `top_score`, and `latency_ms` now splits `retrieve` from `rerank`. Streamlit has a mode switcher in the sidebar. **The ablation table is now just a loop over `RETRIEVAL_MODES`.**
 - **Tests:** `tests/` — 30 tests, all offline (no API key, no Chroma, no model download): BM25 on a hand-built corpus, fusion and reranking driven by stub retrievers / stub cross-encoder / stub Cohere client, and pipeline tests asserting the mode, score, and latency split survive the trip through the graph.
 - **Tooling:** `scripts/compare_modes.py` — runs one query through every mode and prints top-k plus top-k overlap against the `vector` baseline. Qualitative counterpart to Day 2's quantitative ablation.
+- **Handoff:** `docs/retrieval-handoff.md` — what the eval track calls, the ablation loop, abstention-calibration guidance, the retrieval cases the golden set should cover, and the known gaps.
+- **Shipped on** `claude/dreamy-pasteur-qkgfjn` (14 files, +968/−25). Not yet merged to `main` — needs a PR.
 
 ### Open items for the retrieval track
 - The default mode is `hybrid_rerank`, chosen on expectation, **not** on evidence. Day 2's ablation is what should set it.
@@ -48,6 +50,11 @@
 
 ## Next up — Day 1, Hours 5-8 (generation track / Person B)
 - Golden evaluation set (80 questions: single-chunk, multi-chunk, keyword/section, unanswerable, ambiguous)
+- Retrieval-side requests for the golden set are in `docs/retrieval-handoff.md` §4 — exact-term lookups, the Q7/FAQ-numbering trap, multi-chunk synthesis, and in-domain unanswerables are the cases where the four modes visibly diverge
+
+## Blocking for Day 2
+- **`claude/dreamy-pasteur-qkgfjn` needs a PR into `main`** before the eval runner can import `src.config`
+- **Someone must run `python -m scripts.compare_modes` once locally** — the cross-encoder and Cohere paths have never touched their live models (see Open items above). Better to find a model-loading failure now than inside a 320-call sweep
 
 ## Then — Day 2
 - Eval runner + response cache

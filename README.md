@@ -138,6 +138,19 @@ The mode is also a keyword argument — `ask(query, mode="hybrid")` — which is
 
 **Why a cross-encoder on top?** The vector index uses a bi-encoder: query and chunk are embedded separately, so the model never sees them together. A cross-encoder scores the *pair* — much more accurate, far too slow to run over 2,196 chunks. Hence the two-stage shape: a cheap retriever proposes 50 candidates, the cross-encoder re-orders them, the top 5 reach the model. Reranking also produces a confidence score for the best chunk (`Answer.retrieval_score`), which is the signal the abstention threshold gets calibrated on.
 
+### Ablation table
+
+*Pending — this is what the Day 2 evaluation run fills in, over the 80-question golden set.*
+
+| Mode | Recall@5 | MRR | Faithfulness | Abstention precision | Abstention recall | p50 latency | Cost / 100 q |
+|---|---|---|---|---|---|---|---|
+| `vector` | — | — | — | — | — | — | — |
+| `hybrid` | — | — | — | — | — | — | — |
+| `hybrid_rerank` | — | — | — | — | — | — | — |
+| `hybrid_rerank_cohere` | — | — | — | — | — | — | — |
+
+Until those numbers exist, the default mode (`hybrid_rerank`) and the fusion weights (0.6 / 0.4) are starting points chosen on expectation, not measurements. The table is what decides them.
+
 ---
 
 ## 🚀 Quick Start
@@ -160,7 +173,12 @@ python -m ingest.embed
 
 # Launch the app
 streamlit run app.py
+
+# Run the test suite (offline — no API key or model download needed)
+python -m pytest tests/ -q
 ```
+
+The first run in `hybrid_rerank` mode downloads the cross-encoder (~90 MB) from HuggingFace and caches it under `~/.cache/huggingface`. `hybrid_rerank_cohere` additionally needs `COHERE_API_KEY` in `.env`.
 
 ---
 
@@ -192,6 +210,9 @@ FDA_GuidanceRAG/
 ├── scripts/
 │   └── compare_modes.py      # side-by-side retrieval across all modes
 ├── tests/                     # offline tests for the retrieval stacks
+├── docs/
+│   ├── retrieval-handoff.md  # how to consume the retrieval layer (for the eval track)
+│   └── demo-script.md        # shot list for the demo video
 ├── app.py                     # Streamlit UI
 └── PROGRESS.md                 # running project log
 ```
