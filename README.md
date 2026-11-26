@@ -42,7 +42,7 @@ This is what's called a **RAG system** (Retrieval-Augmented Generation) — the 
 
 A domain-specific "Ask My Docs" application over FDA CMC (Chemistry, Manufacturing, and Controls) guidance documents, built with:
 
-- **Hybrid-ready retrieval** — currently dense vector search (OpenAI embeddings + Chroma), architected to add BM25 keyword search + cross-encoder reranking
+- **Hybrid retrieval with reranking** — dense vector search (OpenAI embeddings + Chroma) fused with BM25 keyword search by weighted reciprocal rank, then re-ordered by a cross-encoder. Selectable at runtime via `RETRIEVAL_MODE`, so every configuration is measurable side by side
 - **Citation-enforced generation** — every factual claim must cite a specific retrieved chunk, verified by a strict validator (not just prompted and hoped for)
 - **Abstention on low-confidence answers** — if the retrieved context doesn't support an answer, the system says so instead of hallucinating
 - **Retry logic** — a LangGraph state machine retries generation once if citations fail validation, before falling back to abstention
@@ -59,9 +59,14 @@ flowchart LR
     C --> D[🧬 Embed<br/>OpenAI text-embedding-3-small]
     D --> E[(🗄️ ChromaDB<br/>vector store)]
 
-    F[❓ User Question] --> G[🔍 Retrieve<br/>top-k relevant chunks]
+    C --> L[🔤 BM25 index<br/>lexical]
+
+    F[❓ User Question] --> G[🔍 Retrieve<br/>50 candidates]
     E --> G
-    G --> H[🤖 Generate<br/>GPT-4o-mini + citation prompt]
+    L --> G
+    G --> M[⚖️ Fuse<br/>weighted RRF 0.6/0.4]
+    M --> N[🎯 Rerank<br/>cross-encoder → top 5]
+    N --> H[🤖 Generate<br/>GPT-4o-mini + citation prompt]
     H --> I{✅ Citations<br/>valid?}
     I -- No --> H
     I -- Yes --> J[📎 Cited Answer]
@@ -69,6 +74,8 @@ flowchart LR
 
     style A fill:#4285F4,color:#fff
     style E fill:#FF6F00,color:#fff
+    style L fill:#FF6F00,color:#fff
+    style N fill:#9C27B0,color:#fff
     style J fill:#34A853,color:#fff
     style K fill:#EA4335,color:#fff
 ```
@@ -88,8 +95,9 @@ flowchart LR
 | LangGraph pipeline | ✅ Done | retrieve → generate → validate → retry → abstain |
 | Citation validator | ✅ Done | Strict per-claim + range checking |
 | Streamlit UI | ✅ Done | Working end-to-end demo |
-| BM25 + hybrid retrieval | ⬜ Next | Keyword search to complement vector search |
-| Cross-encoder reranking | ⬜ Next | Rerank top candidates for precision |
+| BM25 + hybrid retrieval | ✅ Done | Lexical index over the same chunks, fused with vector by weighted RRF |
+| Cross-encoder reranking | ✅ Done | 50 candidates → top 5, local MiniLM (Cohere Rerank behind the same interface) |
+| `RETRIEVAL_MODE` flag | ✅ Done | Runtime switch between all four stacks — the input to the ablation table |
 | Golden evaluation set | ⬜ Next | 80 hand-verified Q&A pairs |
 | Ragas + deterministic eval | ⬜ Planned | Recall@5, faithfulness, abstention precision/recall |
 | CI gating | ⬜ Planned | GitHub Actions blocks regressions automatically |
@@ -101,7 +109,47 @@ flowchart LR
 
 While testing retrieval quality, we discovered our corpus contains **41 citations of ICH Q7** (a well-known FDA guidance) inside other documents — but not the ICH Q7 document itself. Pure vector search consistently missed exact-term queries like *"ICH Q7"* in favor of semantically similar (but wrong) content.
 
-This is a textbook illustration of *why hybrid search exists*: keyword search (BM25) reliably catches exact terms like citation numbers and CFR references that meaning-based vector search can miss. It's currently the top motivator for the next phase of this project.
+This is a textbook illustration of *why hybrid search exists*: keyword search (BM25) reliably catches exact terms like citation numbers and CFR references that meaning-based vector search can miss. It's what motivated the hybrid retrieval stack described below.
+
+---
+
+## 🎛️ Retrieval modes
+
+The whole point of building four retrieval stacks is being able to *compare* them. One flag selects which one runs, and every answer records the mode that produced it:
+
+| `RETRIEVAL_MODE` | Stack |
+|---|---|
+| `vector` | Dense only — Chroma + `text-embedding-3-small` |
+| `hybrid` | Vector + BM25, fused by weighted reciprocal rank (0.6 / 0.4) over a 50-candidate pool |
+| `hybrid_rerank` | Hybrid candidates re-ordered by `cross-encoder/ms-marco-MiniLM-L-6-v2`, down to top 5 |
+| `hybrid_rerank_cohere` | Same, using the Cohere Rerank API instead of the local model (needs `COHERE_API_KEY`) |
+
+```bash
+# Pick a mode for a run
+RETRIEVAL_MODE=hybrid streamlit run app.py
+
+# Or compare all of them on one query, retrieval only
+python -m scripts.compare_modes "What does ICH Q7 require for equipment cleaning?"
+```
+
+The mode is also a keyword argument — `ask(query, mode="hybrid")` — which is how the evaluation runner will sweep all four configurations to produce the ablation table.
+
+**Why fuse on rank rather than score?** Cosine similarity (roughly 0–1, bunched near the top) and BM25 (unbounded, corpus-dependent) aren't on a comparable scale, and normalizing one against the other needs a calibration we don't have. Reciprocal rank fusion only needs the orderings, so a chunk both retrievers like outranks one that only a single retriever put first.
+
+**Why a cross-encoder on top?** The vector index uses a bi-encoder: query and chunk are embedded separately, so the model never sees them together. A cross-encoder scores the *pair* — much more accurate, far too slow to run over 2,196 chunks. Hence the two-stage shape: a cheap retriever proposes 50 candidates, the cross-encoder re-orders them, the top 5 reach the model. Reranking also produces a confidence score for the best chunk (`Answer.retrieval_score`), which is the signal the abstention threshold gets calibrated on.
+
+### Ablation table
+
+*Pending — this is what the Day 2 evaluation run fills in, over the 80-question golden set.*
+
+| Mode | Recall@5 | MRR | Faithfulness | Abstention precision | Abstention recall | p50 latency | Cost / 100 q |
+|---|---|---|---|---|---|---|---|
+| `vector` | — | — | — | — | — | — | — |
+| `hybrid` | — | — | — | — | — | — | — |
+| `hybrid_rerank` | — | — | — | — | — | — | — |
+| `hybrid_rerank_cohere` | — | — | — | — | — | — | — |
+
+Until those numbers exist, the default mode (`hybrid_rerank`) and the fusion weights (0.6 / 0.4) are starting points chosen on expectation, not measurements. The table is what decides them.
 
 ---
 
@@ -125,7 +173,12 @@ python -m ingest.embed
 
 # Launch the app
 streamlit run app.py
+
+# Run the test suite (offline — no API key or model download needed)
+python -m pytest tests/ -q
 ```
+
+The first run in `hybrid_rerank` mode downloads the cross-encoder (~90 MB) from HuggingFace and caches it under `~/.cache/huggingface`. `hybrid_rerank_cohere` additionally needs `COHERE_API_KEY` in `.env`.
 
 ---
 
@@ -144,11 +197,22 @@ FDA_GuidanceRAG/
 │   └── embed.py             # chunks → embeddings → Chroma
 ├── src/
 │   ├── contracts.py          # shared Chunk / Answer / Retriever definitions
+│   ├── config.py             # RETRIEVAL_MODE flag + retriever factory
 │   ├── vector_retriever.py   # dense vector retrieval
+│   ├── bm25_retriever.py     # lexical retrieval over the same chunks
+│   ├── hybrid_retriever.py   # weighted reciprocal rank fusion
+│   ├── rerank_retriever.py   # local cross-encoder rerank (+ top_score)
+│   ├── cohere_rerank_retriever.py  # same interface, hosted reranker
 │   ├── citation_validator.py # strict citation checking
 │   └── pipeline.py           # LangGraph: retrieve → generate → validate
 ├── prompts/
 │   └── answer_v1.yaml        # citation-enforcing prompt template
+├── scripts/
+│   └── compare_modes.py      # side-by-side retrieval across all modes
+├── tests/                     # offline tests for the retrieval stacks
+├── docs/
+│   ├── retrieval-handoff.md  # how to consume the retrieval layer (for the eval track)
+│   └── demo-script.md        # shot list for the demo video
 ├── app.py                     # Streamlit UI
 └── PROGRESS.md                 # running project log
 ```
@@ -169,6 +233,8 @@ FDA_GuidanceRAG/
 | Embeddings | OpenAI `text-embedding-3-small` |
 | Generation | OpenAI `gpt-4o-mini` |
 | Vector store | ChromaDB |
+| Keyword search | `rank_bm25` (BM25 Okapi) |
+| Reranking | `cross-encoder/ms-marco-MiniLM-L-6-v2` (local), Cohere Rerank (optional) |
 | PDF parsing | PyMuPDF |
 | UI | Streamlit |
 | CI/testing (planned) | GitHub Actions, Ragas |

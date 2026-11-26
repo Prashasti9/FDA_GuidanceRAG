@@ -1,6 +1,11 @@
 from dataclasses import dataclass
 from typing import Protocol, Literal
 
+# The retrieval stacks the pipeline can run. Defined here rather than in
+# config.py so that `Answer` can be typed against it without a circular
+# import; src/config.py resolves and builds them.
+RetrievalMode = Literal["vector", "hybrid", "hybrid_rerank", "hybrid_rerank_cohere"]
+
 
 @dataclass(frozen=True)
 class Chunk:
@@ -19,9 +24,12 @@ class Answer:
     contexts: list[Chunk]
     abstained: bool
     prompt_version: str
-    retrieval_config: Literal["vector", "hybrid", "hybrid_rerank"]
+    retrieval_config: RetrievalMode
     latency_ms: dict[str, float]   # {"retrieve":..., "rerank":..., "generate":...}
     usage: dict[str, int]          # token counts
+    # Cross-encoder score of the best-ranked chunk; None unless reranking ran.
+    # Day 2 calibrates the abstention threshold on this.
+    retrieval_score: float | None = None
 
 
 class Retriever(Protocol):
