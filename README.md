@@ -21,11 +21,28 @@
 
 Imagine handing an assistant a filing cabinet full of dense FDA regulatory documents — hundreds of pages about drug manufacturing, quality control, and CFR rules — and then just **asking it questions out loud**.
 
-> *"What documentation is required for CMC postapproval manufacturing changes?"*
+> *"What type of supplement is generally required for major manufacturing changes in drug products?"*
 
 Instead of reading 80 pages yourself, **FDA GuidanceRAG** finds the right passages, answers you directly, and footnotes every sentence with the document and page it came from. If the documents don't contain the answer, it says so instead of guessing.
 
 That's a **RAG system** (Retrieval-Augmented Generation). The interesting part of this project isn't the chatbot — it's the **measurement**: an 86-question exam, a comparison of four search strategies, and an automatic check that blocks any code change that makes the system worse.
+
+---
+
+## 👀 See it in action
+
+<table>
+<tr>
+<td width="50%"><img src="docs/app-answer.png" alt="The app answering a question about supplements for major manufacturing changes, with numbered citations and a list of source documents"/></td>
+<td width="50%"><img src="docs/app-refusal.png" alt="The app refusing to answer a question about ICH Q7, with a note that it abstained"/></td>
+</tr>
+<tr>
+<td align="center"><b>A cited answer</b><br/>Every sentence points to a numbered source, with its document, page, and section.</td>
+<td align="center"><b>An honest refusal</b><br/>ICH Q7 is cited 41 times in the corpus, but the document itself isn't in it, so the system says it doesn't know.</td>
+</tr>
+</table>
+
+Run it yourself with `streamlit run app.py` (see [Quick start](#-quick-start)).
 
 ---
 
@@ -199,6 +216,7 @@ The gate failed on four independent checks and blocked the merge. Even with usel
 - **Untuned settings.** The 0.6/0.4 fusion weights and chunk size were set on expectation, not swept.
 - **No score-based refusal.** The reranker score separates answerable from unanswerable questions well (median +5.9 vs +0.02), but refusals are still decided by the model; we haven't needed a threshold yet.
 - **No clarifying questions** for vague input (see finding 6).
+- **Broad questions can be refused.** For *"What documentation is required for CMC postapproval changes?"*, search returns cover pages and introductions (they contain all the right keywords but no answer), so the model correctly says it doesn't know. Specific questions work; filtering front-matter pages is the fix.
 
 ---
 

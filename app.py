@@ -8,7 +8,7 @@ st.set_page_config(page_title="FDA GuidanceRAG", page_icon="📋", layout="cente
 st.title("📋 FDA GuidanceRAG")
 st.caption("Ask questions about FDA CMC guidance documents — answers are grounded and cited, or the system will say it doesn't know.")
 
-query = st.text_input("Ask a question:", placeholder="e.g. What documentation is required for CMC postapproval changes?")
+query = st.text_input("Ask a question:", placeholder="e.g. What type of supplement is generally required for major manufacturing changes in drug products?")
 
 mode = st.sidebar.radio(
     "Retrieval mode",
