@@ -1,0 +1,58 @@
+# Runs the RAG quality gate (eval/gate.py) on every pull request.
+# If a check falls below its threshold, this job fails and the pull request
+# shows a red X. Add this job as a required status check in the branch
+# ruleset and a failing change cannot be merged.
+#
+# One-time setup: Settings > Secrets and variables > Actions >
+# New repository secret, name OPENAI_API_KEY.
+
+name: RAG quality gate
+
+on:
+  pull_request:
+  workflow_dispatch:   # also allows a manual run from the Actions tab
+
+# A new push to the same pull request cancels the older run (saves API spend).
+concurrency:
+  group: eval-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  eval-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Check the OpenAI key is configured
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "::error::OPENAI_API_KEY secret is missing. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Cache the cross-encoder model
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ runner.os }}-ms-marco-MiniLM-L-6-v2
+
+      - name: Run the quality gate
+        run: python -m eval.gate
+
+      - name: Upload the gate report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gate-report
+          path: eval/results/gate_report.md
