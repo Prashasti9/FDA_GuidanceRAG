@@ -5,12 +5,13 @@
 ### Ask FDA regulatory guidance documents a question. Get a cited answer — or an honest "I don't know."
 
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)](https://www.langchain.com/)
 [![LangGraph](https://img.shields.io/badge/LangGraph-black?style=for-the-badge)](https://www.langchain.com/langgraph)
 [![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white)](https://openai.com/)
 [![Chroma](https://img.shields.io/badge/ChromaDB-FF6F00?style=for-the-badge)](https://www.trychroma.com/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](#license)
+[![Ragas](https://img.shields.io/badge/Ragas-eval-6A5ACD?style=for-the-badge)](https://docs.ragas.io/)
+[![RAG quality gate](https://github.com/Prashasti9/FDA_GuidanceRAG/actions/workflows/eval.yml/badge.svg)](https://github.com/Prashasti9/FDA_GuidanceRAG/actions/workflows/eval.yml)
+
+**Recall@5 92%** · **Faithfulness 0.98** · **12/12 unanswerable questions refused** · **CI blocks regressions**
 
 </div>
 
@@ -22,31 +23,21 @@ Imagine handing an assistant a filing cabinet full of dense FDA regulatory docum
 
 > *"What documentation is required for CMC postapproval manufacturing changes?"*
 
-Instead of reading 80 pages yourself, **FDA GuidanceRAG** searches the right document, reads the relevant part, and answers you directly — with a footnote showing exactly which document and page it got that answer from. If it can't find a real answer, it says so instead of guessing.
+Instead of reading 80 pages yourself, **FDA GuidanceRAG** finds the right passages, answers you directly, and footnotes every sentence with the document and page it came from. If the documents don't contain the answer, it says so instead of guessing.
 
-This is what's called a **RAG system** (Retrieval-Augmented Generation) — the same underlying idea behind tools like ChatGPT, but restricted to only answer from a specific, trusted set of documents, with receipts for every claim it makes.
-
-<div align="center">
-<img src="https://img.shields.io/badge/🔍_Retrieve-4285F4?style=flat-square&color=4285F4" />
-➡️
-<img src="https://img.shields.io/badge/🤖_Generate-34A853?style=flat-square&color=34A853" />
-➡️
-<img src="https://img.shields.io/badge/✅_Validate-FBBC05?style=flat-square&color=FBBC05" />
-➡️
-<img src="https://img.shields.io/badge/📎_Cite_or_Abstain-EA4335?style=flat-square&color=EA4335" />
-</div>
+That's a **RAG system** (Retrieval-Augmented Generation). The interesting part of this project isn't the chatbot — it's the **measurement**: an 86-question exam, a comparison of four search strategies, and an automatic check that blocks any code change that makes the system worse.
 
 ---
 
 ## ⚙️ What is this, technically?
 
-A domain-specific "Ask My Docs" application over FDA CMC (Chemistry, Manufacturing, and Controls) guidance documents, built with:
+A domain-specific "Ask My Docs" system over 84 FDA CMC (Chemistry, Manufacturing, and Controls) guidance documents:
 
-- **Hybrid retrieval with reranking** — dense vector search (OpenAI embeddings + Chroma) fused with BM25 keyword search by weighted reciprocal rank, then re-ordered by a cross-encoder. Selectable at runtime via `RETRIEVAL_MODE`, so every configuration is measurable side by side
-- **Citation-enforced generation** — every factual claim must cite a specific retrieved chunk, verified by a strict validator (not just prompted and hoped for)
-- **Abstention on low-confidence answers** — if the retrieved context doesn't support an answer, the system says so instead of hallucinating
-- **Retry logic** — a LangGraph state machine retries generation once if citations fail validation, before falling back to abstention
-- **A working UI** — Streamlit app with expandable, clickable sources and per-query latency/token metrics
+- **Four switchable retrieval stacks** — dense vector search, BM25 + vector hybrid (weighted reciprocal rank fusion), and two cross-encoder rerankers (local MiniLM and Cohere Rerank). One flag, `RETRIEVAL_MODE`, selects the stack, so every configuration can be measured side by side
+- **Citation-enforced generation** — every sentence must cite a retrieved chunk, checked by a strict validator, not just requested in the prompt
+- **Retry, then refuse** — a LangGraph state machine retries once if citations fail validation, then refuses rather than return an unverified answer
+- **A golden evaluation set** — 86 questions, including 12 the corpus genuinely cannot answer
+- **A CI quality gate** — GitHub Actions runs a fixed exam on every pull request and blocks the merge if quality drops
 
 ---
 
@@ -56,21 +47,20 @@ A domain-specific "Ask My Docs" application over FDA CMC (Chemistry, Manufacturi
 flowchart LR
     A[📄 84 FDA CMC<br/>Guidance PDFs] --> B[🔧 Parse<br/>text + page + section]
     B --> C[✂️ Chunk<br/>600 tokens, 100 overlap]
-    C --> D[🧬 Embed<br/>OpenAI text-embedding-3-small]
-    D --> E[(🗄️ ChromaDB<br/>vector store)]
+    C --> D[🧬 Embed<br/>text-embedding-3-small]
+    D --> E[(🗄️ ChromaDB)]
+    C --> L[🔤 BM25 index]
 
-    C --> L[🔤 BM25 index<br/>lexical]
-
-    F[❓ User Question] --> G[🔍 Retrieve<br/>50 candidates]
+    F[❓ Question] --> G[🔍 Retrieve<br/>50 candidates]
     E --> G
     L --> G
     G --> M[⚖️ Fuse<br/>weighted RRF 0.6/0.4]
     M --> N[🎯 Rerank<br/>cross-encoder → top 5]
-    N --> H[🤖 Generate<br/>GPT-4o-mini + citation prompt]
+    N --> H[🤖 Generate<br/>gpt-4o-mini + citation prompt]
     H --> I{✅ Citations<br/>valid?}
-    I -- No --> H
-    I -- Yes --> J[📎 Cited Answer]
-    I -- Still invalid --> K[🚫 Abstain]
+    I -- No, retry once --> H
+    I -- Yes --> J[📎 Cited answer]
+    I -- Still invalid --> K[🚫 Refuse]
 
     style A fill:#4285F4,color:#fff
     style E fill:#FF6F00,color:#fff
@@ -80,152 +70,216 @@ flowchart LR
     style K fill:#EA4335,color:#fff
 ```
 
----
-
-## 📊 Project Status
-
-| Stage | Status | Details |
-|---|---|---|
-| Corpus collection | ✅ Done | 84 FDA CMC guidance PDFs, validated text layers |
-| Parsing | ✅ Done | 1,571 pages → page numbers + section headings extracted |
-| Chunking | ✅ Done | 2,196 chunks (600 tokens, 100-token overlap) |
-| Embedding + vector store | ✅ Done | All chunks embedded, stored in ChromaDB |
-| Vector retriever | ✅ Done | Implements shared `Retriever` protocol |
-| Prompt + citation enforcement | ✅ Done | Per-sentence/bullet citation requirement |
-| LangGraph pipeline | ✅ Done | retrieve → generate → validate → retry → abstain |
-| Citation validator | ✅ Done | Strict per-claim + range checking |
-| Streamlit UI | ✅ Done | Working end-to-end demo |
-| BM25 + hybrid retrieval | ✅ Done | Lexical index over the same chunks, fused with vector by weighted RRF |
-| Cross-encoder reranking | ✅ Done | 50 candidates → top 5, local MiniLM (Cohere Rerank behind the same interface) |
-| `RETRIEVAL_MODE` flag | ✅ Done | Runtime switch between all four stacks — the input to the ablation table |
-| Golden evaluation set | ⬜ Next | 80 hand-verified Q&A pairs |
-| Ragas + deterministic eval | ⬜ Planned | Recall@5, faithfulness, abstention precision/recall |
-| CI gating | ⬜ Planned | GitHub Actions blocks regressions automatically |
-| Failure analysis + full README | ⬜ Planned | Root-cause breakdown of worst-performing queries |
+The model can also refuse on its own when the retrieved text doesn't contain the answer — that's how all 12 unanswerable questions were handled.
 
 ---
 
-## 🔎 A real finding from testing
+## 📊 Results
 
-While testing retrieval quality, we discovered our corpus contains **41 citations of ICH Q7** (a well-known FDA guidance) inside other documents — but not the ICH Q7 document itself. Pure vector search consistently missed exact-term queries like *"ICH Q7"* in favor of semantically similar (but wrong) content.
+All numbers come from the files in [`eval/results/`](eval/results/) and can be reproduced with the commands in [Reproducing the evaluation](#-reproducing-the-evaluation).
 
-This is a textbook illustration of *why hybrid search exists*: keyword search (BM25) reliably catches exact terms like citation numbers and CFR references that meaning-based vector search can miss. It's what motivated the hybrid retrieval stack described below.
+### Part A — Can it find the right page?
 
----
+Retrieval only, on the 66 answerable golden questions. *Recall@5* = the right chunk is in the top 5. *MRR@5* = how high it ranks (1.0 = always first).
 
-## 🎛️ Retrieval modes
+| Mode | Recall@5 | MRR@5 | CFR-citation questions | Median latency | p95 latency |
+|---|---|---|---|---|---|
+| `vector` | 85% | 0.61 | 75% | 226 ms | 464 ms |
+| `hybrid` | 88% | 0.62 | 75% | 248 ms | 366 ms |
+| `hybrid_rerank` (local) | 92% | 0.73 | 83% | 564 ms | 745 ms |
+| `hybrid_rerank_cohere` | **98%** | **0.87** | **100%** | 966 ms | 1,928 ms |
 
-The whole point of building four retrieval stacks is being able to *compare* them. One flag selects which one runs, and every answer records the mode that produced it:
+With 66 questions, each recall figure carries roughly ±10 points of uncertainty — small gaps are ties.
 
-| `RETRIEVAL_MODE` | Stack |
-|---|---|
-| `vector` | Dense only — Chroma + `text-embedding-3-small` |
-| `hybrid` | Vector + BM25, fused by weighted reciprocal rank (0.6 / 0.4) over a 50-candidate pool |
-| `hybrid_rerank` | Hybrid candidates re-ordered by `cross-encoder/ms-marco-MiniLM-L-6-v2`, down to top 5 |
-| `hybrid_rerank_cohere` | Same, using the Cohere Rerank API instead of the local model (needs `COHERE_API_KEY`) |
+### Part B — Does it write good, honest answers?
 
-```bash
-# Pick a mode for a run
-RETRIEVAL_MODE=hybrid streamlit run app.py
+Full pipeline. Faithfulness and answer relevancy are scored by Ragas with `gpt-4o-mini` as the judge (temperature 0).
 
-# Or compare all of them on one query, retrieval only
-python -m scripts.compare_modes "What does ICH Q7 require for equipment cleaning?"
-```
-
-The mode is also a keyword argument — `ask(query, mode="hybrid")` — which is how the evaluation runner will sweep all four configurations to produce the ablation table.
-
-**Why fuse on rank rather than score?** Cosine similarity (roughly 0–1, bunched near the top) and BM25 (unbounded, corpus-dependent) aren't on a comparable scale, and normalizing one against the other needs a calibration we don't have. Reciprocal rank fusion only needs the orderings, so a chunk both retrievers like outranks one that only a single retriever put first.
-
-**Why a cross-encoder on top?** The vector index uses a bi-encoder: query and chunk are embedded separately, so the model never sees them together. A cross-encoder scores the *pair* — much more accurate, far too slow to run over 2,196 chunks. Hence the two-stage shape: a cheap retriever proposes 50 candidates, the cross-encoder re-orders them, the top 5 reach the model. Reranking also produces a confidence score for the best chunk (`Answer.retrieval_score`), which is the signal the abstention threshold gets calibrated on.
-
-### Ablation table
-
-*Pending — this is what the Day 2 evaluation run fills in, over the 80-question golden set.*
-
-| Mode | Recall@5 | MRR | Faithfulness | Abstention precision | Abstention recall | p50 latency | Cost / 100 q |
+| Mode | Answered real questions | Refused unanswerable | Citations valid | Cited the expected page | Faithfulness | Answer relevancy | Median time |
 |---|---|---|---|---|---|---|---|
-| `vector` | — | — | — | — | — | — | — |
-| `hybrid` | — | — | — | — | — | — | — |
-| `hybrid_rerank` | — | — | — | — | — | — | — |
-| `hybrid_rerank_cohere` | — | — | — | — | — | — | — |
+| `vector` | 92% (61/66) | **12/12** | 100% | 82% | 0.98 | 0.88 | 2.0 s |
+| `hybrid_rerank` | **100%** (66/66) | **12/12** | 100% | 85% | 0.98 | 0.89 | 2.3 s |
+| `hybrid_rerank_cohere` | 98% (65/66) | **12/12** | 100% | **91%** | 0.97 | 0.89 | 3.0 s |
 
-Until those numbers exist, the default mode (`hybrid_rerank`) and the fusion weights (0.6 / 0.4) are starting points chosen on expectation, not measurements. The table is what decides them.
+Generation cost about **$0.04 per mode** for all 86 questions (estimated from token counts at `gpt-4o-mini` list prices).
 
 ---
 
-## 🚀 Quick Start
+## 🔎 What we learned
+
+**1. Reranking is the biggest single win.** The local cross-encoder lifts recall from 85% to 92% and MRR from 0.61 to 0.73, for about 350 ms. On a stability-testing query, both rerankers surfaced *"ANDAs: Stability Testing of Drug Substances"* — the guidance actually about the topic — which neither vector nor hybrid search returned at all.
+
+**2. Cohere is the most accurate reranker, but not free.** 98% recall and 0.87 MRR versus 92% and 0.73 locally. But it is ~1.7× slower, costs money per call, its trial key is limited to 10 calls a minute, and it sends document text to a third party — which matters for regulated pharma content. The two rerankers disagreed on only 6 questions (Cohere right on 5, local on 1); that gap is suggestive but not statistically conclusive at this sample size (exact McNemar p ≈ 0.22).
+
+**3. Hybrid search did *not* help where we expected.** Both `vector` and `hybrid` scored 75% (9/12) on CFR-citation questions. Likely reasons: the most-cited regulation, 21 CFR 314.70, appears in 95 chunks, so exact matching can't single out the right one; most questions were LLM-drafted from their own chunk, so they share vocabulary with it, which helps vector search; and 12 questions is too few to call it either way. We report it rather than tune until it looks good.
+
+**4. Retrieval decides *coverage*; the prompt and validator decide *honesty*.** Faithfulness is ~0.98 in every mode. What better retrieval changes is whether the system answers at all: wrongful refusals dropped from 5 (`vector`) to 0 (`hybrid_rerank`). Four of vector's five refusals were exactly the questions where it failed to retrieve the right page — **the system failed safely rather than hallucinating.**
+
+**5. A trap only reranking catches.** ICH Q7 is cited 41 times in the corpus, but the document itself isn't in it. For *"What does ICH Q7 require for equipment cleaning?"*, BM25 ranks a page whose only "Q7" is the seventh item of an unrelated FAQ. All modes correctly refused this question.
+
+**6. Stronger retrieval makes the system more willing to answer vague questions.** Refusals on deliberately vague questions like *"When is it due?"* fell from 6/8 (`vector`) to 3/8 (Cohere). Good retrieval always finds *something* plausible. The right response to these is a clarifying question, which the system doesn't yet do.
+
+**7. The LLM judge is useful but noisy.** Spot-checking the three lowest faithfulness scores: two were judge errors on answers copied nearly verbatim from the source, and one was a real failure. We treat Ragas as a signal, paired with deterministic checks.
+
+**8. "Valid citation" ≠ "true citation."** The validator checks that every sentence has an in-range `[n]` marker. In the one real faithfulness failure, the marker pointed to a page that didn't support the sentence — and passed. Checking that the cited chunk actually entails the claim is the obvious next step.
+
+**9. Measure what production sees.** The first latency measurement for the local reranker was 11 s; 10 s of that was loading the model. Measured warm, in one process, it's ~0.57 s.
+
+---
+
+## 🛡️ CI quality gate
+
+Every pull request runs [`eval/gate.py`](eval/gate.py) on GitHub Actions. It's a required status check, so **a pull request that fails it cannot be merged.**
+
+| Check | What it measures | Threshold |
+|---|---|---|
+| `recall_at_5` | right chunk in top 5, all 66 answerable questions | ≥ 0.85 |
+| `mrr_at_5` | rank of the right chunk | ≥ 0.65 |
+| `correct_refusals` | all 12 unanswerable questions refused | = 1.00 |
+| `answered` | fixed sample of 20 answerable questions answered | ≥ 0.90 |
+| `citations_valid` | answers passing the citation validator | ≥ 0.95 |
+| `faithfulness` | Ragas faithfulness on those answers | ≥ 0.90 |
+
+Thresholds sit just below the measured baseline, so normal run-to-run noise passes and real regressions fail. Cohere is excluded from CI because of its rate limit. A run takes about 10 minutes (mostly installing dependencies) and costs a few cents in API calls.
+
+### Proving it works: a deliberate bug
+
+We opened a pull request that changed **one character** — flipping the reranker's sort so it returned the 5 *worst* pages instead of the 5 best.
+
+| Check | Normal | With the bug |
+|---|---|---|
+| Recall@5 | 0.92 | **0.02** ❌ |
+| MRR@5 | 0.73 | **0.02** ❌ |
+| Answered | 1.00 | **0.15** ❌ |
+| Faithfulness | 0.98 | **0.83** ❌ |
+| Refused unanswerable | 1.00 | 1.00 ✅ |
+| Citations valid | 1.00 | 1.00 ✅ |
+
+The gate failed on four independent checks and blocked the merge. Even with useless context, the system **degraded safely**: it refused 85% of questions rather than invent answers.
+
+<p align="center">
+  <img src="docs/ci-gate-fail-summary.png" alt="CI gate report showing recall_at_5 0.02 FAIL" width="800"/>
+</p>
+<p align="center">
+  <img src="docs/ci-gate-blocked-pr.png" alt="Pull request with the required eval-gate check failing and merge blocked" width="800"/>
+</p>
+
+**The first red build wasn't the failure we planted.** With bad context, the Ragas judge's output hit its token limit and crashed the gate before it could print a report — a crash that could equally have blocked a perfectly good pull request. We fixed the harness: the judge got a larger output limit, an unscorable answer is skipped and reported instead of crashing everything, too many judge errors fail closed, and the report always prints.
+
+---
+
+## 🧪 The golden evaluation set
+
+86 questions in [`eval/golden.jsonl`](eval/golden.jsonl):
+
+| Type | Count | Purpose |
+|---|---|---|
+| Single-chunk factual | 44 | baseline retrieval and answering |
+| CFR-citation lookup | 12 | where keyword search should help |
+| Multi-page | 10 | answers that need two chunks |
+| Unanswerable | 12 | topics confirmed to appear **0 times** in the corpus (e.g. EU GMP Annex 1, mRNA vaccines, semaglutide) |
+| Deliberately vague | 8 | *"When is it due?"* — no single right answer |
+
+**How it was built, honestly:**
+
+- **60 questions were drafted by `gpt-4o-mini`** from chunks sampled across documents (at most 2 per document), after filtering out cover pages, tables of contents, and boilerplate (2,196 → 1,889 usable chunks).
+- **Each draft was reviewed by an LLM against the full chunk text**, with a human checking the flagged cases: 31 kept, 16 fixed, 10 dropped (bibliographies, boilerplate, or answers that lived on a different page).
+- **36 questions were written by hand**, including all unanswerable, multi-page, and vague ones.
+- **No chunk ID was typed by hand.** Expected IDs were found by searching for exact sentences, and the build step rejects any ID that doesn't exist. Where overlapping chunks both contain the answer, both count as correct.
+
+---
+
+## ⚠️ Limitations
+
+- **Small sample.** 66 answerable questions means about ±10 points of uncertainty on recall.
+- **Easier than real users.** Most questions were drafted from the chunk they test, so they share its wording.
+- **Thresholds and conclusions come from the same data.** There's no held-out test set.
+- **A small, cheap judge.** `gpt-4o-mini` grades faithfulness and makes mistakes (see finding 7).
+- **"Found both pages" isn't scored yet.** For multi-page questions, finding *either* page counts as a hit, which is why that column is 100% everywhere.
+- **Untuned settings.** The 0.6/0.4 fusion weights and chunk size were set on expectation, not swept.
+- **No score-based refusal.** The reranker score separates answerable from unanswerable questions well (median +5.9 vs +0.02), but refusals are still decided by the model; we haven't needed a threshold yet.
+- **No clarifying questions** for vague input (see finding 6).
+
+---
+
+## 🚀 Quick start
 
 ```bash
-# Clone and set up
 git clone https://github.com/Prashasti9/FDA_GuidanceRAG.git
 cd FDA_GuidanceRAG
 python3.11 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 
-# Add your OpenAI API key
+# API keys go in .env (never commit this file)
 echo "OPENAI_API_KEY=your_key_here" > .env
+# optional, only for the hybrid_rerank_cohere mode:
+# echo "COHERE_API_KEY=your_key_here" >> .env
 
-# Run the full pipeline (if starting from scratch)
-python -m ingest.parse
-python -m ingest.chunk
-python -m ingest.embed
-
-# Launch the app
+# Launch the app (choose a retrieval mode in the app)
 streamlit run app.py
 
-# Run the test suite (offline — no API key or model download needed)
+# Offline tests — no API key needed
 python -m pytest tests/ -q
 ```
 
-The first run in `hybrid_rerank` mode downloads the cross-encoder (~90 MB) from HuggingFace and caches it under `~/.cache/huggingface`. `hybrid_rerank_cohere` additionally needs `COHERE_API_KEY` in `.env`.
+The parsed text, chunks, and vector store are already in [`data/`](data/). To rebuild them from the PDFs: `python -m ingest.parse`, then `python -m ingest.chunk`, then `python -m ingest.embed`.
+
+The first `hybrid_rerank` run downloads the cross-encoder (~90 MB) and caches it.
 
 ---
 
-## 📁 Project Structure
+## 🔁 Reproducing the evaluation
+
+| What | Command | Time | Cost |
+|---|---|---|---|
+| Retrieval ablation (Part A) | `python -m eval.run_retrieval` | ~3 min (+10 for Cohere) | < $0.01 |
+| Generate answers (Part B) | `python -m eval.run_generation run` | ~20 min | ~$0.15 |
+| Grade answers with Ragas | `python -m eval.run_generation judge` | ~5 min | < $0.50 |
+| CI gate, locally | `python -m eval.gate` | ~3 min | a few cents |
+| Warm latency per mode | `python -m scripts.measure_latency` | ~1 min | < $0.01 |
+| Compare modes on one query | `python -m scripts.compare_modes "your question"` | seconds | < $0.01 |
+| Rebuild the golden set | `python -m eval.build_golden draft` → review CSV → `compile` | — | ~$0.02 |
+
+Every run saves after each question and resumes where it stopped if interrupted. Costs are rough estimates from token counts.
+
+---
+
+## 📁 Project structure
 
 ```
 FDA_GuidanceRAG/
-├── corpus/                  # 84 raw FDA CMC guidance PDFs
-├── data/
-│   ├── parsed.jsonl         # extracted text + page + section per page
-│   ├── chunks.jsonl         # 600-token chunks with metadata
-│   └── chroma/              # vector store
-├── ingest/
-│   ├── parse.py             # PDF → structured text
-│   ├── chunk.py             # text → token-based chunks
-│   └── embed.py             # chunks → embeddings → Chroma
+├── .github/workflows/eval.yml   # CI: runs the quality gate on every pull request
+├── corpus/                      # 84 FDA CMC guidance PDFs
+├── data/                        # parsed text, chunks, Chroma vector store
+├── ingest/                      # parse → chunk → embed
 ├── src/
-│   ├── contracts.py          # shared Chunk / Answer / Retriever definitions
-│   ├── config.py             # RETRIEVAL_MODE flag + retriever factory
-│   ├── vector_retriever.py   # dense vector retrieval
-│   ├── bm25_retriever.py     # lexical retrieval over the same chunks
-│   ├── hybrid_retriever.py   # weighted reciprocal rank fusion
-│   ├── rerank_retriever.py   # local cross-encoder rerank (+ top_score)
-│   ├── cohere_rerank_retriever.py  # same interface, hosted reranker
-│   ├── citation_validator.py # strict citation checking
-│   └── pipeline.py           # LangGraph: retrieve → generate → validate
-├── prompts/
-│   └── answer_v1.yaml        # citation-enforcing prompt template
-├── scripts/
-│   └── compare_modes.py      # side-by-side retrieval across all modes
-├── tests/                     # offline tests for the retrieval stacks
-├── docs/
-│   ├── retrieval-handoff.md  # how to consume the retrieval layer (for the eval track)
-│   └── demo-script.md        # shot list for the demo video
-├── app.py                     # Streamlit UI
-└── PROGRESS.md                 # running project log
+│   ├── contracts.py             # shared Chunk / Answer / Retriever types
+│   ├── config.py                # RETRIEVAL_MODE flag + retriever factory
+│   ├── vector_retriever.py      # dense retrieval
+│   ├── bm25_retriever.py        # keyword retrieval (keeps "211.100"-style tokens intact)
+│   ├── hybrid_retriever.py      # weighted reciprocal rank fusion
+│   ├── rerank_retriever.py      # local cross-encoder
+│   ├── cohere_rerank_retriever.py  # hosted reranker, rate-limited for trial keys
+│   ├── citation_validator.py    # per-sentence citation checks
+│   └── pipeline.py              # LangGraph: retrieve → generate → validate → retry → refuse
+├── prompts/answer_v1.yaml       # versioned, citation-enforcing prompt
+├── eval/
+│   ├── golden.jsonl             # the 86-question exam
+│   ├── build_golden.py          # drafts, reviews, and validates the exam
+│   ├── run_retrieval.py         # Part A
+│   ├── run_generation.py        # Part B + Ragas judging
+│   ├── gate.py                  # the CI quality gate
+│   └── results/                 # every raw result and summary table
+├── scripts/                     # compare_modes, measure_latency
+├── tests/                       # 30 offline tests
+├── docs/                        # retrieval handoff, demo script, CI screenshots
+└── app.py                       # Streamlit UI
 ```
 
 ---
 
-## 🎬 Demo Video
-
-*A 2-minute walkthrough is coming soon — see the suggested script in [`docs/demo-script.md`](docs/demo-script.md).*
-
----
-
-## 🛠️ Tech Stack
+## 🛠️ Tech stack
 
 | Layer | Tool |
 |---|---|
@@ -234,20 +288,31 @@ FDA_GuidanceRAG/
 | Generation | OpenAI `gpt-4o-mini` |
 | Vector store | ChromaDB |
 | Keyword search | `rank_bm25` (BM25 Okapi) |
-| Reranking | `cross-encoder/ms-marco-MiniLM-L-6-v2` (local), Cohere Rerank (optional) |
+| Reranking | `cross-encoder/ms-marco-MiniLM-L-6-v2` (local), Cohere `rerank-english-v3.0` |
+| Evaluation | Ragas 0.4.4 (faithfulness, answer relevancy) + deterministic metrics |
+| CI | GitHub Actions, required status check |
 | PDF parsing | PyMuPDF |
 | UI | Streamlit |
-| CI/testing (planned) | GitHub Actions, Ragas |
+
+---
+
+## 🧭 What's next
+
+- Check that each cited chunk actually supports its sentence, not just that a citation exists
+- Ask a clarifying question for vague input instead of answering or refusing
+- Score "found both pages" for multi-page questions
+- Calibrate a refusal threshold on the reranker score, on held-out questions
+- Tracing and monitoring (latency, cost per request, quality over time)
 
 ---
 
 ## 📄 License
 
-MIT — see [LICENSE](LICENSE) for details.
+MIT — see [LICENSE](LICENSE).
 
 ---
 
 <div align="center">
-Built as a portfolio project to demonstrate production-grade RAG patterns:<br/>
-hybrid retrieval, citation enforcement, abstention, and CI-gated evaluation.
+A portfolio project demonstrating production RAG practice:<br/>
+hybrid retrieval, citation enforcement, measured evaluation, and CI-gated quality.
 </div>
