@@ -1,0 +1,192 @@
+"""Quality gate: a short, fixed exam that CI runs on every pull request.
+
+If any check falls below its threshold, this script exits with code 1. GitHub
+then marks the pull request's check red, and the branch ruleset can block the
+merge. That is what stops a change from quietly making the system worse.
+
+    python -m eval.gate                   # the full gate (what CI runs)
+    python -m eval.gate --retrieval-only  # retrieval checks only: ~1 cent, ~1 minute
+
+The checks
+----------
+Retrieval, on all 66 answerable golden questions (mode: GATE_MODE):
+  recall_at_5       the right page is somewhere in the top 5
+  mrr_at_5          how high the right page is ranked
+
+Generation, on all 12 unanswerable questions plus a fixed sample of
+answerable ones (same sample every run, so runs are comparable):
+  correct_refusals  share of unanswerable questions the system refused
+  answered          share of sampled answerable questions it answered
+  citations_valid   share of answers whose citations pass the validator
+  faithfulness      mean Ragas faithfulness of those answers (LLM judge)
+
+Thresholds sit a little below the scores measured when the gate was set up
+(recall 92%, MRR 0.73, refusals 12/12, answered 100%, citations 100%,
+faithfulness 0.98), so normal run-to-run wobble passes and only a real
+regression fails. Raise them as the system improves.
+
+Cohere is deliberately not used here: its trial key allows 10 calls a minute,
+which would make every pull request slow and flaky.
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import os
+import pathlib
+import random
+import statistics
+import sys
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+from eval import run_generation as rg  # noqa: E402  (judge settings + helpers)
+from eval import run_retrieval as rr   # noqa: E402  (retrieval scoring)
+from src.citation_validator import validate_citations  # noqa: E402
+from src.config import get_retriever  # noqa: E402
+
+GATE_MODE = "hybrid_rerank"
+
+THRESHOLDS = {
+    "recall_at_5": 0.85,
+    "mrr_at_5": 0.65,
+    "correct_refusals": 1.00,
+    "answered": 0.90,
+    "citations_valid": 0.95,
+    "faithfulness": 0.90,
+}
+
+SAMPLE_SIZE = 20   # answerable questions used for the (paid) generation checks
+SAMPLE_SEED = 42   # fixed, so every run tests the same questions
+
+REPORT = rr.OUTDIR / "gate_report.md"
+
+
+def load_golden() -> list[dict]:
+    with rr.GOLDEN.open() as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+# --------------------------------------------------------------- retrieval --
+
+def check_retrieval(golden: list[dict]) -> tuple[dict, list[str]]:
+    retriever = get_retriever(GATE_MODE)
+    answerable = [q for q in golden if q["answerable"]]
+    hits, rrs, misses = [], [], []
+    for q in answerable:
+        ids = [c.id for c in retriever.retrieve(q["q"], k=rr.K)]
+        s = rr.score(q, ids)
+        hits.append(s["hit"])
+        rrs.append(s["rr"])
+        if not s["hit"]:
+            misses.append(q["id"])
+    scores = {"recall_at_5": sum(hits) / len(hits), "mrr_at_5": statistics.mean(rrs)}
+    notes = [f"retrieval misses: {', '.join(misses) or 'none'}"]
+    return scores, notes
+
+
+# -------------------------------------------------------------- generation --
+
+def sample_answerable(golden: list[dict]) -> list[dict]:
+    pool = sorted((q for q in golden if q["answerable"]), key=lambda q: q["id"])
+    return random.Random(SAMPLE_SEED).sample(pool, min(SAMPLE_SIZE, len(pool)))
+
+
+async def judge_faithfulness(items: list[tuple[str, str, list[str]]]) -> list[float]:
+    """Ragas faithfulness for (question, answer, contexts) items, judged concurrently."""
+    from openai import AsyncOpenAI
+    from ragas.llms.base import llm_factory
+    from ragas.metrics.collections import Faithfulness
+
+    metric = Faithfulness(llm=llm_factory(rg.JUDGE_MODEL, client=AsyncOpenAI(), temperature=0))
+    gate = asyncio.Semaphore(rg.JUDGE_CONCURRENCY)
+
+    async def one(question: str, answer: str, contexts: list[str]):
+        async with gate:
+            result = await metric.ascore(user_input=question, response=rg.strip_markers(answer),
+                                         retrieved_contexts=contexts)
+            return rg.clean(result.value)
+
+    values = await asyncio.gather(*(one(*item) for item in items))
+    return [v for v in values if v is not None]
+
+
+def check_generation(golden: list[dict]) -> tuple[dict, list[str]]:
+    from src.pipeline import ask
+
+    unanswerable = [q for q in golden if q["type"] == "unanswerable"]
+    sample = sample_answerable(golden)
+
+    not_refused = [q["id"] for q in unanswerable if not ask(q["q"], mode=GATE_MODE).abstained]
+
+    answered, wrongly_refused, bad_citations, to_judge = 0, [], [], []
+    for q in sample:
+        a = ask(q["q"], mode=GATE_MODE)
+        if a.abstained:
+            wrongly_refused.append(q["id"])
+            continue
+        answered += 1
+        if not validate_citations(a.text, num_contexts=len(a.contexts))["valid"]:
+            bad_citations.append(q["id"])
+        to_judge.append((q["q"], a.text, [c.text for c in a.contexts]))
+
+    faith = asyncio.run(judge_faithfulness(to_judge)) if to_judge else []
+
+    scores = {
+        "correct_refusals": 1 - len(not_refused) / len(unanswerable),
+        "answered": answered / len(sample),
+        "citations_valid": (answered - len(bad_citations)) / answered if answered else 0.0,
+        "faithfulness": statistics.mean(faith) if faith else 0.0,
+    }
+    notes = [
+        f"unanswerable questions it answered anyway: {', '.join(not_refused) or 'none'}",
+        f"sampled questions it refused: {', '.join(wrongly_refused) or 'none'}",
+        f"answers with invalid citations: {', '.join(bad_citations) or 'none'}",
+        f"faithfulness judged on {len(faith)} answers (judge: {rg.JUDGE_MODEL})",
+    ]
+    return scores, notes
+
+
+# ------------------------------------------------------------------ report --
+
+def report(scores: dict, notes: list[str]) -> tuple[str, bool]:
+    lines = [f"## RAG quality gate ({GATE_MODE})", "",
+             "| Check | Score | Threshold | Result |", "|---|---|---|---|"]
+    passed = True
+    for name, value in scores.items():
+        ok = value >= THRESHOLDS[name]
+        passed &= ok
+        lines.append(f"| {name} | {value:.2f} | {THRESHOLDS[name]:.2f} | {'PASS' if ok else '**FAIL**'} |")
+    lines += ["", f"**{'PASSED' if passed else 'FAILED'}**", ""] + [f"- {n}" for n in notes]
+    return "\n".join(lines), passed
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--retrieval-only", action="store_true", help="skip the paid generation checks")
+    a = p.parse_args()
+
+    golden = load_golden()
+    scores, notes = check_retrieval(golden)
+    if not a.retrieval_only:
+        gen_scores, gen_notes = check_generation(golden)
+        scores.update(gen_scores)
+        notes += gen_notes
+
+    text, passed = report(scores, notes)
+    print("\n" + text)
+    rr.OUTDIR.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text(text + "\n")
+    # On GitHub Actions, also show the table on the run's summary page.
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write(text + "\n")
+
+    sys.exit(0 if passed else 1)
+
+
+if __name__ == "__main__":
+    main()
