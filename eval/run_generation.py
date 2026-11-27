@@ -63,6 +63,9 @@ DEFAULT_MODES = ["vector", "hybrid_rerank", "hybrid_rerank_cohere"]
 JUDGE_MODEL = "gpt-4o-mini"
 JUDGE_EMBEDDINGS = "text-embedding-3-small"
 JUDGE_CONCURRENCY = 6
+# The judge lists a verdict per claim; on long answers the library's default
+# output limit can cut that list off mid-way and crash the scoring call.
+JUDGE_MAX_TOKENS = 4096
 
 # Assumed gpt-4o-mini list prices (USD per 1M tokens), for a rough cost line
 # only. Check current pricing before quoting these numbers anywhere.
@@ -166,7 +169,7 @@ async def judge_mode(mode: str) -> None:
     from ragas.metrics.collections import AnswerRelevancy, Faithfulness
 
     client = AsyncOpenAI()
-    llm = llm_factory(JUDGE_MODEL, client=client, temperature=0)
+    llm = llm_factory(JUDGE_MODEL, client=client, temperature=0, max_tokens=JUDGE_MAX_TOKENS)
     embeddings = embedding_factory("openai", model=JUDGE_EMBEDDINGS, client=client)
     faithfulness = Faithfulness(llm=llm)
     relevancy = AnswerRelevancy(llm=llm, embeddings=embeddings)

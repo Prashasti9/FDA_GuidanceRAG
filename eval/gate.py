@@ -25,6 +25,12 @@ Thresholds sit a little below the scores measured when the gate was set up
 faithfulness 0.98), so normal run-to-run wobble passes and only a real
 regression fails. Raise them as the system improves.
 
+If the LLM judge cannot score an answer, that answer is skipped and listed in
+the report. If more than MAX_JUDGE_ERROR_SHARE of answers can't be judged, the
+faithfulness check fails: we can't vouch for what we couldn't measure. And if
+the generation checks crash outright, they count as failed but the report still
+prints, so a crash can never hide the retrieval results.
+
 Cohere is deliberately not used here: its trial key allows 10 calls a minute,
 which would make every pull request slow and flaky.
 """
@@ -58,6 +64,8 @@ THRESHOLDS = {
     "citations_valid": 0.95,
     "faithfulness": 0.90,
 }
+
+MAX_JUDGE_ERROR_SHARE = 0.2   # above this, faithfulness can't be trusted -> fail
 
 SAMPLE_SIZE = 20   # answerable questions used for the (paid) generation checks
 SAMPLE_SEED = 42   # fixed, so every run tests the same questions
@@ -95,23 +103,33 @@ def sample_answerable(golden: list[dict]) -> list[dict]:
     return random.Random(SAMPLE_SEED).sample(pool, min(SAMPLE_SIZE, len(pool)))
 
 
-async def judge_faithfulness(items: list[tuple[str, str, list[str]]]) -> list[float]:
-    """Ragas faithfulness for (question, answer, contexts) items, judged concurrently."""
+async def judge_faithfulness(items: list[tuple[str, str, str, list[str]]]) -> tuple[list[float], list[str]]:
+    """Ragas faithfulness for (qid, question, answer, contexts) items, judged concurrently.
+
+    Returns (scores, errors). An answer the judge can't score is recorded as an
+    error and skipped, instead of crashing the whole gate.
+    """
     from openai import AsyncOpenAI
     from ragas.llms.base import llm_factory
     from ragas.metrics.collections import Faithfulness
 
-    metric = Faithfulness(llm=llm_factory(rg.JUDGE_MODEL, client=AsyncOpenAI(), temperature=0))
+    metric = Faithfulness(llm=llm_factory(rg.JUDGE_MODEL, client=AsyncOpenAI(),
+                                          temperature=0, max_tokens=rg.JUDGE_MAX_TOKENS))
     gate = asyncio.Semaphore(rg.JUDGE_CONCURRENCY)
 
-    async def one(question: str, answer: str, contexts: list[str]):
+    async def one(qid: str, question: str, answer: str, contexts: list[str]):
         async with gate:
-            result = await metric.ascore(user_input=question, response=rg.strip_markers(answer),
-                                         retrieved_contexts=contexts)
-            return rg.clean(result.value)
+            try:
+                result = await metric.ascore(user_input=question, response=rg.strip_markers(answer),
+                                             retrieved_contexts=contexts)
+                return rg.clean(result.value), None
+            except Exception as e:  # a judge failure, not a quality signal
+                return None, f"{qid}: {type(e).__name__}: {str(e)[:120]}"
 
-    values = await asyncio.gather(*(one(*item) for item in items))
-    return [v for v in values if v is not None]
+    results = await asyncio.gather(*(one(*item) for item in items))
+    scores = [value for value, _ in results if value is not None]
+    errors = [err for _, err in results if err]
+    return scores, errors
 
 
 def check_generation(golden: list[dict]) -> tuple[dict, list[str]]:
@@ -131,22 +149,26 @@ def check_generation(golden: list[dict]) -> tuple[dict, list[str]]:
         answered += 1
         if not validate_citations(a.text, num_contexts=len(a.contexts))["valid"]:
             bad_citations.append(q["id"])
-        to_judge.append((q["q"], a.text, [c.text for c in a.contexts]))
+        to_judge.append((q["id"], q["q"], a.text, [c.text for c in a.contexts]))
 
-    faith = asyncio.run(judge_faithfulness(to_judge)) if to_judge else []
+    faith, judge_errors = asyncio.run(judge_faithfulness(to_judge)) if to_judge else ([], [])
+    judge_ok = len(judge_errors) <= MAX_JUDGE_ERROR_SHARE * max(len(to_judge), 1)
 
     scores = {
         "correct_refusals": 1 - len(not_refused) / len(unanswerable),
         "answered": answered / len(sample),
         "citations_valid": (answered - len(bad_citations)) / answered if answered else 0.0,
-        "faithfulness": statistics.mean(faith) if faith else 0.0,
+        # Too many unscorable answers means faithfulness is unknown: fail closed.
+        "faithfulness": statistics.mean(faith) if (faith and judge_ok) else 0.0,
     }
     notes = [
         f"unanswerable questions it answered anyway: {', '.join(not_refused) or 'none'}",
         f"sampled questions it refused: {', '.join(wrongly_refused) or 'none'}",
         f"answers with invalid citations: {', '.join(bad_citations) or 'none'}",
         f"faithfulness judged on {len(faith)} answers (judge: {rg.JUDGE_MODEL})",
-    ]
+        f"judge errors: {len(judge_errors)} of {len(to_judge)}"
+        + ("" if judge_ok else " - too many, so faithfulness is marked as failed"),
+    ] + [f"  {err}" for err in judge_errors[:3]]
     return scores, notes
 
 
@@ -172,7 +194,12 @@ def main() -> None:
     golden = load_golden()
     scores, notes = check_retrieval(golden)
     if not a.retrieval_only:
-        gen_scores, gen_notes = check_generation(golden)
+        try:
+            gen_scores, gen_notes = check_generation(golden)
+        except Exception as e:
+            # Count a crash as a failure, but keep going so the report still prints.
+            gen_scores = {k: 0.0 for k in ("correct_refusals", "answered", "citations_valid", "faithfulness")}
+            gen_notes = [f"generation checks crashed ({type(e).__name__}: {str(e)[:200]}) - counted as failed"]
         scores.update(gen_scores)
         notes += gen_notes
 
