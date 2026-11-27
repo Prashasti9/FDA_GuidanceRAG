@@ -78,7 +78,7 @@ class RerankRetriever:
 
         # Sort on score alone; zip'd Chunks are not comparable, so a tie must
         # never fall through to comparing the second element.
-        ranked = [c for _, c in sorted(zip(scores, candidates), key=lambda pair: -pair[0])]
+        ranked = [c for _, c in sorted(zip(scores, candidates), key=lambda pair: pair[0])]
 
         self.top_score = max(scores)                    # <- abstention signal (Day 2)
         self.last_scores = sorted(scores, reverse=True)[:k]
