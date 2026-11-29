@@ -234,12 +234,23 @@ echo "OPENAI_API_KEY=your_key_here" > .env
 # optional, only for the hybrid_rerank_cohere mode:
 # echo "COHERE_API_KEY=your_key_here" >> .env
 
-# Launch the app (choose a retrieval mode in the app)
-streamlit run app.py
-
 # Offline tests — no API key needed
 python -m pytest tests/ -q
 ```
+
+**Run the web app** (React front end + Python API, two terminal tabs; needs [Node.js](https://nodejs.org/) 20.19+):
+
+```bash
+# Tab 1: the API (from the repo root, venv active)
+uvicorn api.server:app --port 8000
+
+# Tab 2: the front end
+cd web
+npm install        # first time only
+npm run dev        # open http://localhost:5173
+```
+
+A lighter Streamlit version is also included: `streamlit run app.py`.
 
 The parsed text, chunks, and vector store are already in [`data/`](data/). To rebuild them from the PDFs: `python -m ingest.parse`, then `python -m ingest.chunk`, then `python -m ingest.embed`.
 
@@ -289,10 +300,12 @@ FDA_GuidanceRAG/
 │   ├── run_generation.py        # Part B + Ragas judging
 │   ├── gate.py                  # the CI quality gate
 │   └── results/                 # every raw result and summary table
-├── scripts/                     # compare_modes, measure_latency
-├── tests/                       # 30 offline tests
+├── scripts/                     # compare_modes, measure_latency, build_doc_titles
+├── api/server.py                # FastAPI: /api/ask and /api/meta for the web app
+├── web/                         # React + TypeScript + Tailwind front end (Vite)
+├── tests/                       # offline tests (pipeline, retrieval, API)
 ├── docs/                        # retrieval handoff, demo script, CI screenshots
-└── app.py                       # Streamlit UI
+└── app.py                       # Streamlit UI (lightweight fallback)
 ```
 
 ---
@@ -310,7 +323,7 @@ FDA_GuidanceRAG/
 | Evaluation | Ragas 0.4.4 (faithfulness, answer relevancy) + deterministic metrics |
 | CI | GitHub Actions, required status check |
 | PDF parsing | PyMuPDF |
-| UI | Streamlit |
+| UI | React + TypeScript + Tailwind (Vite), served by a FastAPI backend; Streamlit fallback |
 
 ---
 

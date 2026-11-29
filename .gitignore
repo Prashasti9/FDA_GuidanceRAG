@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 .agents/skills/
 .claude/skills/
+web/node_modules/
+web/dist/
