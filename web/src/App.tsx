@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { askQuestion, fetchMeta } from "./api";
+import { DEMO, askQuestion, fetchMeta, loadDemoAnswers } from "./api";
 import type { Meta, Source, Turn } from "./types";
 import AboutModal from "./components/AboutModal";
 import ModePicker from "./components/ModePicker";
@@ -24,6 +24,7 @@ export default function App() {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [openSource, setOpenSource] = useState<Source | null>(null);
   const [showAbout, setShowAbout] = useState(false);
+  const [suggestions, setSuggestions] = useState(SUGGESTIONS);
   const lastTurnRef = useRef<HTMLDivElement>(null);
   const nextId = useRef(1);
 
@@ -34,6 +35,8 @@ export default function App() {
         setMode(m.default_mode);
       })
       .catch((e: Error) => setMetaError(e.message));
+    // In the demo, offer exactly the questions that have saved answers.
+    if (DEMO) loadDemoAnswers().then((answers) => setSuggestions(answers.map((a) => a.question))).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -94,10 +97,24 @@ export default function App() {
                 How it's tested
               </button>
             )}
-            {modes.length > 0 && <ModePicker modes={modes} value={mode} onChange={setMode} />}
+            {DEMO ? (
+              <span className="rounded-lg border border-accent/40 bg-accent/10 px-3 py-1.5 text-sm text-accent">Demo</span>
+            ) : (
+              modes.length > 0 && <ModePicker modes={modes} value={mode} onChange={setMode} />
+            )}
           </div>
         </div>
       </header>
+
+      {DEMO && (
+        <div className="border-b border-neutral-900 bg-neutral-950 px-4 py-2 text-center text-xs text-neutral-400">
+          Online demo: these are saved answers produced by the real system. Pick a suggested question, or{" "}
+          <a href="https://github.com/Prashasti9/FDA_GuidanceRAG#-quick-start" className="text-accent hover:underline">
+            run it locally
+          </a>{" "}
+          to ask anything.
+        </div>
+      )}
 
       {metaError && (
         <div className="mx-auto mt-4 max-w-3xl px-4 sm:px-6">
@@ -127,7 +144,7 @@ export default function App() {
           <SearchBox onSubmit={submit} placeholder="Ask a question about FDA CMC guidance…" large autoFocus busy={busy} />
 
           <div className="mt-4 flex flex-wrap justify-center gap-2">
-            {SUGGESTIONS.map((q) => (
+            {suggestions.map((q) => (
               <button
                 key={q}
                 type="button"
@@ -170,7 +187,11 @@ export default function App() {
           </main>
           <div className="fixed inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black via-black to-transparent pb-5 pt-10">
             <div className="mx-auto max-w-3xl px-4 sm:px-6">
-              <SearchBox onSubmit={submit} placeholder="Ask another question…" busy={busy} />
+              <SearchBox
+                onSubmit={submit}
+                placeholder={DEMO ? "Ask one of the suggested questions…" : "Ask another question…"}
+                busy={busy}
+              />
               <p className="mt-2 text-center text-[11px] text-neutral-600">
                 Each question is answered on its own. Answers come only from FDA guidance documents and are not
                 legal advice.

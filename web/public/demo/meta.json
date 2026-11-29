@@ -1,0 +1,35 @@
+{
+  "corpus": {
+    "documents": 84,
+    "pages": 1571
+  },
+  "eval": {
+    "questions": 86,
+    "recall_at_5": 0.92,
+    "faithfulness": 0.98,
+    "unanswerable_refused": "12/12"
+  },
+  "modes": [
+    {
+      "id": "hybrid_rerank",
+      "label": "Best balance",
+      "note": "Hybrid search + local reranker (default)"
+    },
+    {
+      "id": "hybrid_rerank_cohere",
+      "label": "Most accurate",
+      "note": "Hybrid search + Cohere reranker (needs a Cohere key)"
+    },
+    {
+      "id": "hybrid",
+      "label": "Faster",
+      "note": "Meaning + keyword search, no reranker"
+    },
+    {
+      "id": "vector",
+      "label": "Basic",
+      "note": "Meaning search only"
+    }
+  ],
+  "default_mode": "hybrid_rerank"
+}
