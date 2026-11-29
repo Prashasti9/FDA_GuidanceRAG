@@ -1,45 +1,186 @@
+"""Chat-style Streamlit UI for FDA GuidanceRAG.
+
+It looks like a chat, but every question is answered on its own: the
+pipeline does not remember earlier questions. Search, reranking, answer
+writing and citation checking all happen in `src/pipeline.py`; this file
+only displays the results.
+"""
+import re
+
 import streamlit as st
 
 from src.config import RETRIEVAL_MODES, resolve_mode
 from src.pipeline import ask
 
-st.set_page_config(page_title="FDA GuidanceRAG", page_icon="📋", layout="centered")
+st.set_page_config(page_title="FDA GuidanceRAG", page_icon=":material/description:", layout="centered")
 
-st.title("📋 FDA GuidanceRAG")
-st.caption("Ask questions about FDA CMC guidance documents — answers are grounded and cited, or the system will say it doesn't know.")
+# Plain-English names for the four search modes shown in the sidebar.
+MODE_LABELS = {
+    "hybrid_rerank": "Best balance (default)",
+    "hybrid_rerank_cohere": "Most accurate (needs a Cohere key)",
+    "hybrid": "Faster (no reranker)",
+    "vector": "Basic (meaning only)",
+}
 
-query = st.text_input("Ask a question:", placeholder="e.g. What type of supplement is generally required for major manufacturing changes in drug products?")
+# One-click starter questions. The first two are answered and the third is
+# correctly refused in our evaluation (see eval/results/).
+EXAMPLES = [
+    ("Major changes",
+     "What type of supplement is generally required for major manufacturing changes in drug products?"),
+    ("Particulates in a container",
+     "What should be done if multiple visible particulates are found within a single container?"),
+    ("A question it should refuse",
+     "What does ICH Q7 require for equipment cleaning?"),
+]
 
-mode = st.sidebar.radio(
-    "Retrieval mode",
-    RETRIEVAL_MODES,
-    index=RETRIEVAL_MODES.index(resolve_mode()),
-    help="vector: dense only · hybrid: vector + BM25 fused · hybrid_rerank: hybrid, re-ordered by a cross-encoder",
+ASSISTANT_AVATAR = ":material/description:"
+USER_AVATAR = ":material/person:"
+
+st.markdown(
+    """
+    <style>
+      .hero { text-align: center; padding: 3.5rem 0 1.5rem; }
+      .hero h1 { font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; margin: 0.4rem 0 0.3rem; padding: 0; }
+      .hero p { color: #8A8A8A; font-size: 1.02rem; margin: 0 auto; max-width: 34rem; }
+      .source-label { color: #8A8A8A; font-size: 0.85rem; margin: 0.6rem 0 0.2rem; }
+    </style>
+    """,
+    unsafe_allow_html=True,
 )
 
-if st.button("Ask") and query:
-    with st.spinner("Retrieving and generating answer..."):
-        answer = ask(query, mode=mode)
 
-    st.markdown("### Answer")
-    st.write(answer.text)
+def safe_markdown(text: str) -> str:
+    """Stop a '$' in regulatory text from being drawn as a maths formula."""
+    return text.replace("$", r"\$")
 
-    if answer.abstained:
-        st.info("The system abstained — it didn't find enough relevant information to answer confidently.")
+
+def tidy(text: str) -> str:
+    """Collapse the line breaks and spaces left over from PDF extraction."""
+    return safe_markdown(re.sub(r"\s+", " ", text).strip())
+
+
+def run_question(question: str, mode: str) -> dict:
+    """Ask the pipeline and keep only what the chat needs to redraw later."""
+    answer = ask(question, mode=mode)
+
+    latency = answer.latency_ms
+    tokens = answer.usage.get("prompt_tokens", 0) + answer.usage.get("completion_tokens", 0)
+    details = [answer.retrieval_config, f"search {latency.get('retrieve', 0):.0f} ms"]
+    if latency.get("rerank"):
+        details.append(f"rerank {latency['rerank']:.0f} ms")
+    details.append(f"write {latency.get('generate', 0) / 1000:.1f} s")
+    details.append(f"{tokens:,} tokens")
+    if answer.retrieval_score is not None:
+        details.append(f"top score {answer.retrieval_score:+.2f}")
+
+    sources = [] if answer.abstained else [
+        {"source": c.source, "page": c.page, "section": c.section, "text": c.text, "url": c.url}
+        for c in answer.contexts
+    ]
+    return {
+        "role": "assistant",
+        "content": answer.text,
+        "abstained": answer.abstained,
+        "sources": sources,
+        "details": " · ".join(details),
+    }
+
+
+def show_assistant(msg: dict) -> None:
+    """Draw one assistant reply: the answer (or refusal), its sources, its details."""
+    if msg["abstained"]:
+        with st.container(border=True):
+            st.markdown("**Not in the documents, so it won't guess**")
+            st.caption(msg["content"])
     else:
-        st.markdown("### Sources")
-        for i, chunk in enumerate(answer.contexts, 1):
-            with st.expander(f"[{i}] {chunk.source} — Page {chunk.page} — {chunk.section}"):
-                st.write(chunk.text)
-                st.markdown(f"[Open source document]({chunk.url})")
+        st.markdown(safe_markdown(msg["content"]))
+        st.markdown('<div class="source-label">Sources</div>', unsafe_allow_html=True)
+        for i, src in enumerate(msg["sources"], 1):
+            title = f"[{i}]  {src['source']} · page {src['page']}"
+            if src["section"] and src["section"] != "Unknown Section":
+                title += f" · {src['section']}"
+            with st.expander(title):
+                st.markdown(tidy(src["text"]))
+                st.markdown(f"[Open the FDA page]({src['url']})")
+    st.caption(msg["details"])
 
-        st.markdown("---")
-        col1, col2, col3, col4 = st.columns(4)
-        col1.metric("Retrieve time", f"{answer.latency_ms.get('retrieve', 0):.0f} ms")
-        col2.metric("Rerank time", f"{answer.latency_ms.get('rerank', 0):.0f} ms")
-        col3.metric("Generate time", f"{answer.latency_ms.get('generate', 0):.0f} ms")
-        col4.metric("Tokens used", answer.usage.get('prompt_tokens', 0) + answer.usage.get('completion_tokens', 0))
 
-        score_note = (f" · top rerank score {answer.retrieval_score:+.2f}"
-                      if answer.retrieval_score is not None else "")
-        st.caption(f"Retrieval: `{answer.retrieval_config}`{score_note}")
+# ---- Conversation state ---------------------------------------------------
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+if "queued" not in st.session_state:
+    st.session_state.queued = None  # a starter question clicked on the welcome screen
+
+# ---- Sidebar --------------------------------------------------------------
+with st.sidebar:
+    st.markdown("### FDA GuidanceRAG")
+    if st.button("New chat", icon=":material/add:", width="stretch"):
+        st.session_state.messages = []
+        st.session_state.queued = None
+        st.rerun()
+
+    st.divider()
+    mode = st.radio(
+        "Search mode",
+        RETRIEVAL_MODES,
+        index=RETRIEVAL_MODES.index(resolve_mode()),
+        format_func=lambda m: MODE_LABELS.get(m, m),
+        help="All four search the same 84 documents. The reranker reads the top 50 "
+             "results closely and keeps the best 5.",
+    )
+    st.caption(f"Technical name: {mode}")
+
+    st.divider()
+    st.caption(
+        "Answers come only from 84 FDA CMC guidance documents, and every sentence "
+        "cites its source. Each question is answered on its own: the app doesn't "
+        "remember earlier questions."
+    )
+
+# ---- Welcome screen (empty chat) ------------------------------------------
+if not st.session_state.messages and st.session_state.queued is None:
+    st.markdown(
+        """
+        <div class="hero">
+          <h1>FDA GuidanceRAG</h1>
+          <p>Ask about FDA drug-manufacturing (CMC) guidance. Every answer cites
+          its sources, or says it doesn't know.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    for col, (label, question) in zip(st.columns(3), EXAMPLES):
+        with col, st.container(border=True):
+            st.markdown(f"**{label}**")
+            st.caption(question)
+            if st.button("Ask this", key=f"example-{label}", width="stretch"):
+                st.session_state.queued = question
+                st.rerun()
+
+# ---- Chat history -----------------------------------------------------------
+for msg in st.session_state.messages:
+    if msg["role"] == "user":
+        with st.chat_message("user", avatar=USER_AVATAR):
+            st.markdown(safe_markdown(msg["content"]))
+    else:
+        with st.chat_message("assistant", avatar=ASSISTANT_AVATAR):
+            show_assistant(msg)
+
+# ---- New question -----------------------------------------------------------
+typed = st.chat_input("Ask about FDA CMC guidance…")
+question = typed or st.session_state.queued
+st.session_state.queued = None
+
+if question:
+    st.session_state.messages.append({"role": "user", "content": question})
+    with st.chat_message("user", avatar=USER_AVATAR):
+        st.markdown(safe_markdown(question))
+    with st.chat_message("assistant", avatar=ASSISTANT_AVATAR):
+        try:
+            with st.spinner("Searching 84 FDA documents…"):
+                reply = run_question(question, mode)
+        except Exception as err:  # e.g. a missing API key; show it instead of a stack trace
+            st.error(f"Something went wrong: {err}")
+        else:
+            show_assistant(reply)
+            st.session_state.messages.append(reply)

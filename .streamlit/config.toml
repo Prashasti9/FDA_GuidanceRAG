@@ -1,0 +1,13 @@
+# Look and feel for `streamlit run app.py`: black, with one accent colour.
+# To change the accent, edit primaryColor only.
+[theme]
+base = "dark"
+primaryColor = "#3B82F6"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#141414"
+textColor = "#EDEDED"
+font = "sans serif"
+
+[client]
+# Hide Streamlit's developer menu (the "Deploy" button) for a cleaner demo.
+toolbarMode = "minimal"
