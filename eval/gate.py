@@ -25,6 +25,13 @@ Thresholds sit a little below the scores measured when the gate was set up
 faithfulness 0.98), so normal run-to-run wobble passes and only a real
 regression fails. Raise them as the system improves.
 
+Faithfulness gets a wider margin. The LLM judge is not fully repeatable: the
+same code scored 0.97, 0.98 and 0.89 on different runs, and with 20 answers one
+harshly graded answer moves the mean by about 0.05. At 0.90 the gate failed
+unchanged code; 0.85 sits below that wobble but above the deliberately broken
+reranker (0.83). The report names any answer scoring below LOW_FAITHFULNESS,
+so a failure shows which answer to inspect.
+
 If the LLM judge cannot score an answer, that answer is skipped and listed in
 the report. If more than MAX_JUDGE_ERROR_SHARE of answers can't be judged, the
 faithfulness check fails: we can't vouch for what we couldn't measure. And if
@@ -63,10 +70,11 @@ THRESHOLDS = {
     "correct_refusals": 1.00,
     "answered": 0.90,
     "citations_valid": 0.95,
-    "faithfulness": 0.90,
+    "faithfulness": 0.85,   # wider margin: the LLM judge is noisy (see docstring)
 }
 
 MAX_JUDGE_ERROR_SHARE = 0.2   # above this, faithfulness can't be trusted -> fail
+LOW_FAITHFULNESS = 0.7        # answers scoring below this are named in the report
 
 SAMPLE_SIZE = 20   # answerable questions used for the (paid) generation checks
 SAMPLE_SEED = 42   # fixed, so every run tests the same questions
@@ -94,6 +102,32 @@ def add_latency(totals: dict, latency: dict | None) -> None:
     """Sum the per-stage milliseconds (retrieve / rerank / generate) a call reports."""
     for k, v in (latency or {}).items():
         totals[k] = totals.get(k, 0.0) + v
+
+
+def remember_rerank_results(retriever) -> None:
+    """Within one gate run, search and rerank each question only once.
+
+    The 20 sampled questions are also part of the 66-question search test, so
+    without this their 50 candidates go through the cross-encoder twice, and
+    on the CI machine reranking is about 80% of the exam's time. The pipeline
+    asks get_retriever() for the same cached instance, so it sees this too.
+    A repeat returns the remembered chunks and score, with zero search time.
+    """
+    original = retriever.retrieve
+    memo: dict[tuple[str, int], tuple] = {}
+
+    def retrieve(query: str, k: int = 5):
+        key = (query, k)
+        if key in memo:
+            chunks, top_score = memo[key]
+            retriever.top_score = top_score
+            retriever.last_latency_ms = {"retrieve": 0.0, "rerank": 0.0}
+            return chunks
+        chunks = original(query, k=k)
+        memo[key] = (chunks, getattr(retriever, "top_score", None))
+        return chunks
+
+    retriever.retrieve = retrieve
 
 
 def load_golden() -> list[dict]:
@@ -129,11 +163,11 @@ def sample_answerable(golden: list[dict]) -> list[dict]:
     return random.Random(SAMPLE_SEED).sample(pool, min(SAMPLE_SIZE, len(pool)))
 
 
-async def judge_faithfulness(items: list[tuple[str, str, str, list[str]]]) -> tuple[list[float], list[str]]:
+async def judge_faithfulness(items: list[tuple[str, str, str, list[str]]]) -> tuple[list[tuple[str, float]], list[str]]:
     """Ragas faithfulness for (qid, question, answer, contexts) items, judged concurrently.
 
-    Returns (scores, errors). An answer the judge can't score is recorded as an
-    error and skipped, instead of crashing the whole gate.
+    Returns ([(qid, score), ...], errors). An answer the judge can't score is
+    recorded as an error and skipped, instead of crashing the whole gate.
     """
     from openai import AsyncOpenAI
     from ragas.llms.base import llm_factory
@@ -148,14 +182,14 @@ async def judge_faithfulness(items: list[tuple[str, str, str, list[str]]]) -> tu
             try:
                 result = await metric.ascore(user_input=question, response=rg.strip_markers(answer),
                                              retrieved_contexts=contexts)
-                return rg.clean(result.value), None
+                return qid, rg.clean(result.value), None
             except Exception as e:  # a judge failure, not a quality signal
-                return None, f"{qid}: {type(e).__name__}: {str(e)[:120]}"
+                return qid, None, f"{qid}: {type(e).__name__}: {str(e)[:120]}"
 
     results = await asyncio.gather(*(one(*item) for item in items))
-    scores = [value for value, _ in results if value is not None]
-    errors = [err for _, err in results if err]
-    return scores, errors
+    scored = [(qid, value) for qid, value, _ in results if value is not None]
+    errors = [err for _, _, err in results if err]
+    return scored, errors
 
 
 def check_generation(golden: list[dict]) -> tuple[dict, list[str]]:
@@ -189,7 +223,9 @@ def check_generation(golden: list[dict]) -> tuple[dict, list[str]]:
     log_time(f"sample answers ({len(sample)} answered)", start, totals)
 
     start = time.perf_counter()
-    faith, judge_errors = asyncio.run(judge_faithfulness(to_judge)) if to_judge else ([], [])
+    scored, judge_errors = asyncio.run(judge_faithfulness(to_judge)) if to_judge else ([], [])
+    faith = [value for _, value in scored]
+    low = sorted((value, qid) for qid, value in scored if value < LOW_FAITHFULNESS)
     log_time(f"judge ({len(to_judge)} answers graded)", start)
     judge_ok = len(judge_errors) <= MAX_JUDGE_ERROR_SHARE * max(len(to_judge), 1)
 
@@ -205,6 +241,8 @@ def check_generation(golden: list[dict]) -> tuple[dict, list[str]]:
         f"sampled questions it refused: {', '.join(wrongly_refused) or 'none'}",
         f"answers with invalid citations: {', '.join(bad_citations) or 'none'}",
         f"faithfulness judged on {len(faith)} answers (judge: {rg.JUDGE_MODEL})",
+        f"low faithfulness (below {LOW_FAITHFULNESS}): "
+        + (", ".join(f"{qid} ({value:.2f})" for value, qid in low) or "none"),
         f"judge errors: {len(judge_errors)} of {len(to_judge)}"
         + ("" if judge_ok else " - too many, so faithfulness is marked as failed"),
     ] + [f"  {err}" for err in judge_errors[:3]]
@@ -231,6 +269,7 @@ def main() -> None:
     a = p.parse_args()
 
     golden = load_golden()
+    remember_rerank_results(get_retriever(GATE_MODE))
     started = time.perf_counter()
     scores, notes = check_retrieval(golden)
     if not a.retrieval_only:

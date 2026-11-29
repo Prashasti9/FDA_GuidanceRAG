@@ -160,9 +160,9 @@ Every pull request runs [`eval/gate.py`](eval/gate.py) on GitHub Actions. It's a
 | `correct_refusals` | all 12 unanswerable questions refused | = 1.00 |
 | `answered` | fixed sample of 20 answerable questions answered | ≥ 0.90 |
 | `citations_valid` | answers passing the citation validator | ≥ 0.95 |
-| `faithfulness` | Ragas faithfulness on those answers | ≥ 0.90 |
+| `faithfulness` | Ragas faithfulness on those answers | ≥ 0.85 |
 
-Thresholds sit just below the measured baseline, so normal run-to-run noise passes and real regressions fail. Cohere is excluded from CI because of its rate limit. A run takes about 10 minutes (mostly installing dependencies) and costs a few cents in API calls.
+Thresholds sit just below the measured baseline, so normal run-to-run noise passes and real regressions fail. Faithfulness gets a wider margin: the LLM judge isn't fully repeatable, and identical code scored 0.97, 0.98 and 0.89 on different runs. At 0.90 the gate once failed unchanged code, so the bar is 0.85, still above the deliberately broken reranker's 0.83. The report names any answer scoring below 0.7, so a failure points at the answer to inspect. Cohere is excluded from CI because of its rate limit. A run takes about 10 minutes and costs a few cents in API calls; per-stage timings in the log show about 80% of that is the cross-encoder reranking on GitHub's CPU-only runner.
 
 ### Proving it works: a deliberate bug
 

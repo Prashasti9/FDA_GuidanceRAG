@@ -39,7 +39,12 @@ jobs:
           fi
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          # CPU-only PyTorch first: the default Linux build also downloads
+          # several GB of NVIDIA GPU libraries this job never uses. The
+          # requirements file then sees torch 2.14.0 already installed.
+          pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
 
       - name: Cache the cross-encoder model
         uses: actions/cache@v6
