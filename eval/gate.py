@@ -44,6 +44,7 @@ import pathlib
 import random
 import statistics
 import sys
+import time
 
 from dotenv import load_dotenv
 
@@ -73,6 +74,28 @@ SAMPLE_SEED = 42   # fixed, so every run tests the same questions
 REPORT = rr.OUTDIR / "gate_report.md"
 
 
+# ------------------------------------------------------------------ timing --
+# The exam takes several minutes in CI and used to print nothing until the end.
+# These lines show, live in the job log, how long each part took and how that
+# time splits between searching, reranking and writing answers.
+
+TIMINGS: list[str] = []
+
+
+def log_time(part: str, start: float, totals: dict | None = None) -> None:
+    line = f"{part}: {time.perf_counter() - start:.0f} s"
+    if totals:
+        line += " (" + ", ".join(f"{k} {v / 1000:.0f} s" for k, v in totals.items()) + ")"
+    TIMINGS.append(line)
+    print(f"[gate] {line}", flush=True)
+
+
+def add_latency(totals: dict, latency: dict | None) -> None:
+    """Sum the per-stage milliseconds (retrieve / rerank / generate) a call reports."""
+    for k, v in (latency or {}).items():
+        totals[k] = totals.get(k, 0.0) + v
+
+
 def load_golden() -> list[dict]:
     with rr.GOLDEN.open() as f:
         return [json.loads(line) for line in f if line.strip()]
@@ -84,13 +107,16 @@ def check_retrieval(golden: list[dict]) -> tuple[dict, list[str]]:
     retriever = get_retriever(GATE_MODE)
     answerable = [q for q in golden if q["answerable"]]
     hits, rrs, misses = [], [], []
+    start, totals = time.perf_counter(), {}
     for q in answerable:
         ids = [c.id for c in retriever.retrieve(q["q"], k=rr.K)]
+        add_latency(totals, getattr(retriever, "last_latency_ms", None))
         s = rr.score(q, ids)
         hits.append(s["hit"])
         rrs.append(s["rr"])
         if not s["hit"]:
             misses.append(q["id"])
+    log_time(f"search test ({len(answerable)} questions)", start, totals)
     scores = {"recall_at_5": sum(hits) / len(hits), "mrr_at_5": statistics.mean(rrs)}
     notes = [f"retrieval misses: {', '.join(misses) or 'none'}"]
     return scores, notes
@@ -138,11 +164,20 @@ def check_generation(golden: list[dict]) -> tuple[dict, list[str]]:
     unanswerable = [q for q in golden if q["type"] == "unanswerable"]
     sample = sample_answerable(golden)
 
-    not_refused = [q["id"] for q in unanswerable if not ask(q["q"], mode=GATE_MODE).abstained]
+    start, totals = time.perf_counter(), {}
+    not_refused = []
+    for q in unanswerable:
+        a = ask(q["q"], mode=GATE_MODE)
+        add_latency(totals, a.latency_ms)
+        if not a.abstained:
+            not_refused.append(q["id"])
+    log_time(f"trick questions ({len(unanswerable)} answered)", start, totals)
 
     answered, wrongly_refused, bad_citations, to_judge = 0, [], [], []
+    start, totals = time.perf_counter(), {}
     for q in sample:
         a = ask(q["q"], mode=GATE_MODE)
+        add_latency(totals, a.latency_ms)
         if a.abstained:
             wrongly_refused.append(q["id"])
             continue
@@ -151,7 +186,11 @@ def check_generation(golden: list[dict]) -> tuple[dict, list[str]]:
             bad_citations.append(q["id"])
         to_judge.append((q["id"], q["q"], a.text, [c.text for c in a.contexts]))
 
+    log_time(f"sample answers ({len(sample)} answered)", start, totals)
+
+    start = time.perf_counter()
     faith, judge_errors = asyncio.run(judge_faithfulness(to_judge)) if to_judge else ([], [])
+    log_time(f"judge ({len(to_judge)} answers graded)", start)
     judge_ok = len(judge_errors) <= MAX_JUDGE_ERROR_SHARE * max(len(to_judge), 1)
 
     scores = {
@@ -192,6 +231,7 @@ def main() -> None:
     a = p.parse_args()
 
     golden = load_golden()
+    started = time.perf_counter()
     scores, notes = check_retrieval(golden)
     if not a.retrieval_only:
         try:
@@ -202,6 +242,9 @@ def main() -> None:
             gen_notes = [f"generation checks crashed ({type(e).__name__}: {str(e)[:200]}) - counted as failed"]
         scores.update(gen_scores)
         notes += gen_notes
+
+    log_time("whole exam", started)
+    notes.append("time taken: " + " · ".join(TIMINGS))
 
     text, passed = report(scores, notes)
     print("\n" + text)
