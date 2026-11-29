@@ -9,10 +9,16 @@ type Props = {
 
 const INLINE = /(\*\*[^*]+\*\*|\[\d+\])/g;
 
+/** Tuck citations against their sentence: "the change [2] ." -> "the change.[2]" */
+const tidyCitations = (line: string) =>
+  line
+    .replace(/\s+((?:\[\d+\])+)/g, "$1")
+    .replace(/((?:\[\d+\])+)\s*([.,;:!?])/g, "$2$1");
+
 /** Turn the model's plain-text answer into paragraphs and lists with clickable [n] chips. */
 export default function AnswerText({ text, sourceCount, onCite, onHover }: Props) {
   const inline = (line: string, key: string): ReactNode[] =>
-    line.split(INLINE).map((part, i) => {
+    tidyCitations(line).split(INLINE).map((part, i) => {
       const cite = part.match(/^\[(\d+)\]$/);
       if (cite) {
         const n = Number(cite[1]);
@@ -25,7 +31,7 @@ export default function AnswerText({ text, sourceCount, onCite, onHover }: Props
             onMouseEnter={() => onHover(n)}
             onMouseLeave={() => onHover(null)}
             aria-label={`Source ${n}`}
-            className="relative -top-px mx-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-md bg-accent/15 px-1 align-middle text-[11px] leading-none font-semibold text-accent transition hover:bg-accent hover:text-white"
+            className="relative -top-px ml-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-md bg-accent/15 px-1 align-middle text-[11px] leading-none font-semibold text-accent transition hover:bg-accent hover:text-white"
           >
             {n}
           </button>
