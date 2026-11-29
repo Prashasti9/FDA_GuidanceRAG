@@ -31,18 +31,23 @@ That's a **RAG system** (Retrieval-Augmented Generation). The interesting part o
 
 ## 👀 See it in action
 
+<p align="center">
+  <img src="docs/app-answer.png" alt="The web app answering a question about supplements for major manufacturing changes: five source cards with real document titles and page numbers, and an answer with a numbered citation after each sentence" width="860"/>
+</p>
+<p align="center"><b>A cited answer.</b> Sources first, with the real document title and page; every sentence ends with a citation.</p>
+
 <table>
 <tr>
-<td width="50%"><img src="docs/app-answer.png" alt="The app answering a question about supplements for major manufacturing changes, with numbered citations and a list of source documents"/></td>
-<td width="50%"><img src="docs/app-refusal.png" alt="The app refusing to answer a question about ICH Q7, with a note that it abstained"/></td>
+<td width="50%"><img src="docs/app-refusal.png" alt="The web app refusing a question about ICH Q7 with a 'Not in the documents' card"/></td>
+<td width="50%"><img src="docs/app-source-panel.png" alt="A side panel showing the full passage behind citation 2, with a link to open the document on fda.gov"/></td>
 </tr>
 <tr>
-<td align="center"><b>A cited answer</b><br/>Every sentence points to a numbered source, with its document, page, and section.</td>
 <td align="center"><b>An honest refusal</b><br/>ICH Q7 is cited 41 times in the corpus, but the document itself isn't in it, so the system says it doesn't know.</td>
+<td align="center"><b>Check any citation</b><br/>Click a citation to read the exact passage the answer came from, with a link to the document on fda.gov.</td>
 </tr>
 </table>
 
-Run it yourself with `streamlit run app.py` (see [Quick start](#-quick-start)).
+Run it yourself: see [Quick start](#-quick-start).
 
 ---
 
