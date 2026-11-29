@@ -1,0 +1,393 @@
+{
+  "generated": "2026-11-29",
+  "answers": [
+    {
+      "question": "What type of supplement is generally required for major manufacturing changes in drug products?",
+      "answer": "A major change generally requires the submission of a prior approval supplement (PAS) to the FDA prior to distribution of the drug product made using the change [1][2]. This type of supplement must be clearly labeled as a Prior Approval Supplement [2].",
+      "abstained": false,
+      "sources": [
+        {
+          "n": 1,
+          "title": "Replacing Color Additives in Approved or Marketed Drug Products",
+          "file": "fda_186692.pdf",
+          "page": 7,
+          "section": "IV. DISCUSSION",
+          "url": "https://www.fda.gov/media/186692/download",
+          "text": "and 21 CFR 314.97(a). 27 Section 506A of the FD&C Act (21 U.S.C. 356a) addresses postapproval manufacturing changes and defines major changes. Generally, major manufacturing changes (e.g., changes in the qualitative or quantitative formulation of the drug product, including inactive ingredients) require applicants to file a prior approval supplement (§ 314.70(b)). However, FDA may change the reporting category for changes to specifications and reformulation (see section 506A(c)(2)(C), 506A(d)(1)(C), and 506A(d)(3)(B)(ii) of the FD&C Act). 28 This recommendation supersedes Component and Composition Changes Questions 1 and 2 in the guidance for industry SUPAC-IR Questions and Answers about SUPAC-IR Guidance. 29 To determine the appropriate filing category, applicants should refer to § 314.70 in addition to the Changes to an Approved NDA or ANDA (April 2004) guidance for industry and the SUPAC guidances for industry. The SUPAC guidances for industry are Immediate Release Solid Oral Dosage Forms: Scale-Up and Postapproval Changes: Chemistry, Manufacturing, and Controls, In Vitro Dissolution Testing, and In Vivo Bioequivalence Documentation (November 1995) (SUPAC-IR), SUPAC-MR: Modified Release Solid Oral Dosage Forms: Scale-Up and Postapproval Changes: Chemistry, Manufacturing, and Controls; In Vitro Dissolution Testing and In Vivo Bioequivalence Documentation (September 1997) (SUPAC-MR), and Nonsterile Semisolid Dosage Forms: Scale- Up and Postapproval Changes: Chemistry, Manufacturing, and Controls; In Vitro Release Testing and In Vivo Bioequivalence Documentation (May 1997) (SUPAC-SS). 30 See § 314.70(c). 31 See footnote 29. 32 See § 314.70(b)."
+        },
+        {
+          "n": 2,
+          "title": "Changes to an Approved NDA or ANDA",
+          "file": "fda_71846.pdf",
+          "page": 7,
+          "section": "II. REPORTING CATEGORIES",
+          "url": "https://www.fda.gov/media/71846/download",
+          "text": "Contains Nonbinding Recommendations* have any questions about the effect of any portion of this guidance, contact the Office of Pharmaceutical Science, Center for Drug Evaluation and Research (HFD-003), Food and Drug Association, 5600 Fishers Lane, Rockville, MD 20857. II. REPORTING CATEGORIES Section 506A of the Act and § 314.70 provide for four reporting categories that are distinguished in the following paragraphs. A major change is a change that has a substantial potential to have an adverse effect on the identity, strength, quality, purity, or potency of a drug product as these factors may relate to the safety or effectiveness of the drug product. A major change requires the submission of a supplement and approval by FDA prior to distribution of the drug product made using the change. This type of supplement is called, and should be clearly labeled, a Prior Approval Supplement (§ 314.70(b)). An applicant may ask FDA to expedite its review of a prior approval supplement for public health reasons (e.g., drug shortage) or if a delay in making the change described in it would impose an extraordinary hardship on the applicant. This type of supplement is called, and should be clearly labeled, a Prior Approval Supplement - Expedited Review Requested (§ 314.70(b)(4)).5 FDA is most likely to grant requests for expedited review based on extraordinary hardship for manufacturing changes made necessary by catastrophic events (e.g., fire) or by events that could not be reasonably foreseen and for which the applicant could not plan. A moderate change is a change that has a moderate potential to have an adverse effect on the identity, strength, quality, purity, or potency of the drug product as these factors may relate to the safety or effectiveness of the drug product. There are two types of moderate change. One type of moderate change requires the submission of a supplement to FDA at least 30 days before the distribution of the drug product made using the change. This type of supplement is called, and should be clearly labeled, a Supplement - Changes Being Effected in 30 Days (§ 314.70(c)(3)). The drug product made using a moderate change cannot be distributed if FDA informs the applicant within 30 days of receipt of the supplement that a prior approval supplement is required (§ 314.70(c)(5)(i)). For each change, the supplement must contain information determined by FDA to be appropriate and must include the information developed by the applicant in assessing the effects of the change (§ 314.70(a)(2) and (c)(4)). If FDA informs the applicant within 30 days of receipt of the supplement that information is missing, distribution must be delayed until the supplement has been amended to provide the missing information (§"
+        },
+        {
+          "n": 3,
+          "title": "Changes to an Approved NDA or ANDA",
+          "file": "fda_71846.pdf",
+          "page": 11,
+          "section": "V. COMPONENTS AND COMPOSITION",
+          "url": "https://www.fda.gov/media/71846/download",
+          "text": "Contains Nonbinding Recommendations* drug product. Typically this is accomplished by comparing test results from pre- and postchange material and determining if the test results are equivalent. Simply stated: Is the drug product made after the change equivalent to the drug product made before the change? An exception to this general approach is that when bioequivalence is redocumented for certain ANDA postapproval changes, FDA recommends that the comparator be the reference listed drug. Equivalence comparisons frequently have a criterion for comparison with calculation of confidence intervals relative to a predetermined equivalence interval. For this, as well as for other reasons, equivalent does not necessarily mean identical. Equivalence may also relate to maintenance of a quality characteristic (e.g., stability) rather than a single performance of a test. C. Adverse Effect Some manufacturing changes have an adverse effect on the identity, strength, quality, purity, or potency of the drug product. In many cases, the applicant chooses not to implement these manufacturing changes, but sometimes the applicant wishes to do so. If an assessment indicates that a change has adversely affected the identity, strength, quality, purity, or potency of the drug product, FDA recommends that the change be submitted in a prior approval supplement regardless of the recommended reporting category for the change. For example, a process change recommended for a changes-being-effected-in-30­ days supplement could cause the formation of a new degradant that requires qualification and/or identification.10 The applicant's degradation qualification procedures may indicate that there are no safety concerns relating to the new degradant. Even so, we recommend that the applicant submit this change in a prior approval supplement with appropriate information to support the continued safety and effectiveness of the drug product. During the review of the prior approval supplement, the FDA will assess the impact of any adverse effect on the drug product as this change may relate to the safety or effectiveness of the drug product. Applicants are encouraged to consult with the appropriate CDER chemistry or microbiology review staff if there are any questions on whether a change in a characteristic would be viewed by CDER as adversely affecting the identity, strength, quality, purity, or potency of the drug product. V. COMPONENTS AND COMPOSITION Changes in the qualitative or quantitative formulation, including inactive ingredients, as provided in the approved application, are considered major changes requiring a prior approval supplement, unless exempted by regulation or guidance (§ 314.70(b)(2)(i)). The deletion or reduction of an ingredient intended to affect only the color of the drug product may be reported in an annual report (§ 314.70(d)(2)(ii)). Guidance on changes in components and composition that may be submitted in a changes-being-effected supplement or annual report is not included in this document because"
+        },
+        {
+          "n": 4,
+          "title": "Reformulating Drug Products That Contain Carbomers Manufactured With Benzene",
+          "file": "fda_175083.pdf",
+          "page": 9,
+          "section": "III. RECOMMENDATIONS AND REQUIREMENTS",
+          "url": "https://www.fda.gov/media/175083/download",
+          "text": "Contains Nonbinding Recommendations 6 similar quantity,14 applicants and manufacturers should follow the recommendations for level 2 changes (see the SUPAC-IR guidance, section III.B.). However, for application products, a CBE-30 supplement should be submitted rather than a PAS.15 Applicants and manufacturers should use risk assessment approaches to assess the potential effect of the change on drug quality and manage the risk appropriately.16 The change from a carbomer manufactured with benzene to one manufactured without benzene is not expected to significantly alter quality or performance for an immediate-release dosage form because the new carbomer should provide similar structural characteristics and performance for the drug, presuming the applicant or manufacturer is using carbomers that meet established quality requirements.  When substituting with ingredient(s) that do not meet the above parameters, recommendations for level 3 changes should be followed (see the SUPAC-IR guidance, section III.C.). For application products, a PAS should be submitted. — Modified-release solid oral dosage forms. Applicants and manufacturers should follow the recommendations in the guidance for industry SUPAC-MR: Modified Release Solid Oral Dosage Forms: Scale-Up and Postapproval Changes: Chemistry, Manufacturing, and Controls; In Vitro Dissolution Testing and In Vivo Bioequivalence Documentation (September 1997) (SUPAC-MR guidance) for the appropriate tests and studies to be conducted and documented, as well as for the recommended submission type, if applicable, except as otherwise noted in this guidance.  When substituting a carbomer manufactured with benzene with an alternative carbomer that has similar chemical composition and physical properties and in a similar quantity,17 applicants and manufacturers should follow the recommendations for level 2 changes (see the SUPAC-MR guidance, sections III.B. and IV.B.). For application products, when the carbomer is a release- controlling excipient, a PAS should be submitted. However, when the carbomer is a non-release-controlling excipient, a CBE-30 supplement should be submitted rather than a PAS.18 Applicants and manufacturers should use risk assessment 14 Not exceeding the range noted in the SUPAC-IR guidance, section III.B.1.b. 15 Section 506A of the FD&C Act addresses manufacturing changes made postapproval and defines some types of changes as major changes. Generally, major manufacturing changes require applicants to file a PAS. However, FDA may change the reporting category for changes to specifications and reformulation. See section 506A(c)(2)(A) of the FD&C Act. 16 See the ICH guidance for industry Q9(R1) Quality Risk Management (May 2023). 17 Not exceeding the range noted in the SUPAC-MR guidance, section III.B."
+        },
+        {
+          "n": 5,
+          "title": "Immunogenicity-Related Considerations for Low Molecular Weight Heparin",
+          "file": "fda_88253.pdf",
+          "page": 4,
+          "section": "I. INTRODUCTION",
+          "url": "https://www.fda.gov/media/88253/download",
+          "text": "CDER) at FDA. 2 If you make changes to an approved NDA or ANDA, you can submit those changes in one of three ways, depending on whether the change is a minor change, a moderate change, or a major change (section 506A of the Federal Food, Drug, and Cosmetic Act and 21 CFR 314.70 and 21 CFR 314.97). For LMWH products, generally any changes to the source material (Heparin Sodium USP) or other components are considered major changes and require a prior approval supplement (PAS). This type of change must be approved by FDA before you can distribute the modified drug product. 3 This would occur, for example, when you have conducted clinical studies of a LMWH product for an NDA with a particular source of heparin, and, before approval of the NDA by FDA, you change the source of the heparin. 4 See the guidances for industry Immunogenicity Assessment for Therapeutic Protein Products and the International Conference on Harmonization, Q9 Quality Risk Management. 5 See 21 CFR 314.420."
+        }
+      ],
+      "mode": "hybrid_rerank",
+      "latency_ms": {
+        "retrieve": 1311,
+        "rerank": 12253,
+        "generate": 2541
+      },
+      "tokens": 2933,
+      "top_score": 5.676882743835449
+    },
+    {
+      "question": "What should be done if multiple visible particulates are found within a single container?",
+      "answer": "If multiple visible particulates are found within a single container, this may indicate manufacturing problems and should trigger increased scrutiny of the batch. [1]",
+      "abstained": false,
+      "sources": [
+        {
+          "n": 1,
+          "title": "Inspection of Injectable Products for Visible Particulates",
+          "file": "fda_154868.pdf",
+          "page": 14,
+          "section": "B. Statistical Sampling",
+          "url": "https://www.fda.gov/media/154868/download",
+          "text": "431 that could be considered adulterated, even if the statistical sampling acceptance criteria are met. 432 Likewise, multiple visible particulates (extrinsic or intrinsic) within a single container may be 433 indicative of manufacturing problems and should trigger increased scrutiny of the batch. 434 435 20 A statistical quality statement could be, for example, “There is 95% confidence that there are no more than X% defects in the batch.” 21 See ASTM E2234, Standard Practice for Sampling a Stream of Product by Attributes Indexed by AQL; ASTM E456, Standard Terminology Relating to Quality and Statistics. 22 ASTM E2234 is equivalent to the ANSI/ASQ Z1.4 standards referenced in USP General Chapters <790> and <1790>."
+        },
+        {
+          "n": 2,
+          "title": "Inspection of Injectable Products for Visible Particulates",
+          "file": "fda_154868.pdf",
+          "page": 7,
+          "section": "III. CLINICAL RISK OF VISIBLE PARTICULATES",
+          "url": "https://www.fda.gov/media/154868/download",
+          "text": "Contains Nonbinding Recommendations Draft — Not for Implementation 4 104 In accordance with USP General Chapter <1>, injectable products should be prepared in a 105 manner designed to exclude visible particulates, and the inspection process should be designed 106 and qualified to ensure that the products are essentially free of visible particulates. Each final 107 container must be inspected (100% inspection) using a qualified method to detect particles 108 within the visible size range, and all units that are found to contain visible particulates must be 109 rejected (§§ 211.160(b) and 211.110(c) and (d); see also USP General Chapter <1>). 110 111 Depending on the clinical risk profile associated with a specific product, FDA may expect that 112 product to comply with stricter standards than those set forth in the compendia in order for those 113 products to meet CGMP requirements.10 Applicants implementing postapproval changes to their 114 manufacturing processes that are intended to ensure a product is essentially free from visible 115 particulates must follow existing FDA regulations and should follow existing FDA guidance.11 116 117 118 III. CLINICAL RISK OF VISIBLE PARTICULATES 119 120 The clinical manifestations of adverse events caused by particulate contamination vary and may 121 depend on the route of administration (e.g., intravascular, intravisceral, intramuscular), patient 122 population, and nature or class of the particulates themselves (e.g., physical size or shape, 123 quantity, chemical reactivity to certain cells or tissues, immunogenicity, infectivity, 124 carcinogenicity). Particulates in intravascular or intravisceral injections generally can cause more 125 adverse events than those in subcutaneous or intramuscular injections. According to published 126 case reports (Langille 2014; Doessegger et al. 2012), serious adverse events involving injectable 127 products contaminated with visible particulates have included: 128 129 • At the systemic level, infection and venous and arterial emboli (thrombotic or 130 nonthrombotic). 131 132 • Microscopic emboli, abscesses, and granulomas in visceral organs. 133 134 • Phlebitis, inflammatory reactions, granulomas, and infections at injection sites. 135 136 Furthermore, different patient populations may have different risks for developing adverse events 137 after exposure to injectable products contaminated with particulates. Risk factors include age 138 10 There are statutory CGMP requirements applicable to products addressed in this guidance. For human drug products, see sections 505(d)(3), 505(j)(4)(A), 505"
+        },
+        {
+          "n": 3,
+          "title": "Inspection of Injectable Products for Visible Particulates",
+          "file": "fda_154868.pdf",
+          "page": 11,
+          "section": "2. Facility and Equipment",
+          "url": "https://www.fda.gov/media/154868/download",
+          "text": "Contains Nonbinding Recommendations Draft — Not for Implementation 8 262 A. 100% Inspection 263 264 Manufacturers should conduct 100% inspection during the stage at which there is the greatest 265 likelihood that visible particulates will be detected in the final container (e.g., before labeling to 266 maximize container clarity). Manufacturers should ensure that the equipment used and the 267 physical environment where visual inspection will be performed are designed to minimize 268 variability and maximize detectability in the inspection process. 269 270 Important factors to consider follow. 271 272 1. Components and Container Closure Systems 273 274 Visible particulate contamination could be traced to components or container closure systems. 275 To ensure visible particulate control, manufacturers must have written procedures for the receipt, 276 identification, storage, handling, sampling, testing, and approval or rejection of components and 277 product containers (including devices and device components that contact injectable products) 278 (§ 211.80; see also part 4). Such procedures must ensure that components and containers and 279 closures are tested or examined and approved, as appropriate, before use in manufacturing 280 (§ 211.84). Containers and closures must not alter the product’s safety, identity, strength, quality, 281 or purity (§§ 211.94(a) and 600.11(h); see also part 4). 282 283 2. Facility and Equipment 284 285 To comply with CGMP requirements, manufacturing facilities must be designed, constructed, 286 and outfitted with equipment to prevent injectable products from being contaminated with 287 particulates. Applicable CGMP regulations include: 288 289 • Buildings and facilities (§§ 211.42 through 211.58 and 600.11). 290 • Equipment design, size, and location (§ 211.63). 291 • Equipment construction (§§ 211.65 and 600.11). 292 • Equipment cleaning and maintenance (§§ 211.67 and 600.11). 293 294 Inspections can be conducted manually and/or using a range of automated inspection techniques: 295 296 • For manual inspections, the inspection station should have a backdrop of one or more 297 solid colors (e.g., black and white) to provide adequate contrast and to allow maximum 298 visibility of product contents. The light intensity of the inspection station is also critical 299 to achieving maximum visibility. Manufacturers should consider container color, size, 300 and shape as well as product characteristics when determining the ideal intensity. 301 302 • During semi-automated inspections, a machine rotates the product at a constant rate 303 past a trained inspector’s field"
+        },
+        {
+          "n": 4,
+          "title": "Inspection of Injectable Products for Visible Particulates",
+          "file": "fda_154868.pdf",
+          "page": 10,
+          "section": "V. VISUAL INSPECTION PROGRAM CONSIDERATIONS",
+          "url": "https://www.fda.gov/media/154868/download",
+          "text": "personnel, automated inspection technology, or a combination of both 254 should be used to inspect each unit of injectable product for visible particulates (hereinafter 255 100% inspection). In addition, the quality unit should sample each batch for acceptance quality 256 limit (AQL) testing.18 A visual inspection program should ensure that any visible particulates 257 present in the batch at the time of release are only those that have a low probability of detection 258 because they are of a size approaching the visible detection limit. This section covers 100% 259 inspection, statistical sampling, training and qualification, quality assurance through a life cycle 260 approach, and actions to address nonconformance. 261 17 See, e.g., USP General Chapter <1790>. 18 Acceptance quality limit refers to the “quality limit that is the worst tolerable process average when a continuing series of lots is submitted for acceptance sampling” (see ASTM E456, Standard Terminology Relating to Quality and Statistics)."
+        },
+        {
+          "n": 5,
+          "title": "Inspection of Injectable Products for Visible Particulates",
+          "file": "fda_154868.pdf",
+          "page": 13,
+          "section": "4. Special Injectable Product Considerations",
+          "url": "https://www.fda.gov/media/154868/download",
+          "text": "382 flexible bags) can interfere with visual inspection. Large volume intravenous bags that have an 383 outer bag can be particularly challenging to inspect. Manufacturers should take appropriate 384 measures to ensure adequate 100% inspection of these products. Supplemental destructive testing 385 may also be warranted to ensure these products are essentially free of visible particulates if the 386 packaging does not allow for the identification of particulates within the accepted visible size 387 range. 388 389 Opaque products and containers (e.g., lyophilized powders, suspension products, tinted vials) 390 present obvious challenges to visual inspection. Using advanced technologies such as those 391 described in section V.A.2 in this guidance (e.g., X-ray spectroscopy) can help, as can 392 supplemental destructive testing after the 100% inspection, which provides additional assurance 393 of product quality. Supplemental destructive testing may not be warranted, however, if the 394 technology used in the 100% inspection is validated to meet or surpass human inspection 395 19 USP General Chapter <790> notes that “a complete program for the control and monitoring of particulate matter remains an essential prerequisite,” but it does not describe such a complete program."
+        }
+      ],
+      "mode": "hybrid_rerank",
+      "latency_ms": {
+        "retrieve": 569,
+        "rerank": 342,
+        "generate": 2113
+      },
+      "tokens": 2311,
+      "top_score": 6.3840765953063965
+    },
+    {
+      "question": "What action does the FDA take if a Drug Master File is found to be incomplete during the completeness assessment?",
+      "answer": "If a Drug Master File (DMF) is found to be incomplete during the completeness assessment (CA), the FDA will send the DMF holder a GDUFA DMF Incomplete Letter describing the missing elements in its DMF [1] [2] . This letter will provide comments about each element that resulted in the incomplete designation for the CA [2] . To remedy the situation and pass the CA, the DMF holder should submit an amendment to correct the deficiencies identified in the Incomplete Letter, or if a complete update is required, the DMF holder should resubmit the DMF with that update [4] . If the DMF is then found complete, the DMF number will be made publicly available on FDA’s Web site [1] .",
+      "abstained": false,
+      "sources": [
+        {
+          "n": 1,
+          "title": "Completeness Assessments for Type II API DMFs Under GDUFA",
+          "file": "fda_84217.pdf",
+          "page": 9,
+          "section": "VI. SUMMARY",
+          "url": "https://www.fda.gov/media/84217/download",
+          "text": "Contains Nonbinding Recommendations revised DMF’s completeness. If there are no deficiencies at this time, FDA will declare the DMF to be complete and to have passed the CA.  Although a DMF may be deemed incomplete upon its first CA, FDA will work with DMF holders to provide guidance on how to revise the DMF so it may be found complete after resubmission. Once the DMF passes the CA, FDA will make the DMF number publicly available on its Web site.21 V. API INFORMATION INCLUDED IN A GENERIC DRUG SUBMISSION If a generic drug submission contains all the necessary API information and does not rely on information contained in a DMF, no CA will be performed. Instead, this information will be evaluated during the ANDA filing review.22 However, because GDUFA requires collection of a one-time fee for API information included in a generic drug submission (i.e., an (a)(3)(F) fee),23 the applicant submitting the generic drug submission containing the API information must pay this fee. VI. SUMMARY Once the DMF fee is received, FDA will evaluate the DMF to make sure it meets the CA criteria.  If the DMF passes the CA, it will be found complete and the DMF number will be made publicly available on FDA’s Web site.  If the DMF fails the CA, FDA will send a GDUFA DMF Incomplete Letter describing to the DMF holder the missing elements in its DMF.  If the DMF holder addresses all the deficiencies and amends the DMF or completely updates the DMF per the CA request, the FDA will complete its CA. If the DMF is then found complete, the DMF number will be made publicly available on FDA’s Web site.  If a generic drug submission contains all the necessary API information and does not reference a DMF, the generic drug submission applicant will be required to pay the (a)(3)(F) fee. No CA will be conducted. 21 Under GDUFA, a condition for a Type II API DMF to be considered available for reference is that it “has not failed an initial completeness assessment” (Section 744B(a)(2)(D)(ii)(II) of the FD&C Act). FDA does not interpret that provision as disqualifying a DMF if it has ever failed a CA. Instead, FDA considers this condition to be satisfied when, after submission of an amendment or resubmission of the DMF to address deficiencies identified by FDA, FDA finds that the DMF has passed the CA. 22 See guidance for industry ANDA Submissions – Refuse-to-Receive Standards. 23 Section 744B(a)(3)("
+        },
+        {
+          "n": 2,
+          "title": "Completeness Assessments for Type II API DMFs Under GDUFA",
+          "file": "fda_84217.pdf",
+          "page": 7,
+          "section": "B. Check of Completeness Assessment Elements",
+          "url": "https://www.fda.gov/media/84217/download",
+          "text": ". Check of Completeness Assessment Elements FDA will complete the administrative part of the CA Checklist (i.e., “General Information”) during the CA. If the DMF is incomplete, FDA will send the DMF holder a GDUFA DMF Incomplete Letter. With certain exceptions specified in this guidance document, this letter will provide comments about each element that resulted in an incomplete designation for the CA. If an item is marked “n/a” and does not apply to the DMF, the element is treated the same as if it were marked “yes.” 16 For example, a subject DMF may describe the manufacture of a material used in producing the active ingredient. If a subject DMF does not meet the definition of a Type II API DMF, it will not incur a DMF fee. 17 “Active” is defined in the Definitions section of this guidance. 4"
+        },
+        {
+          "n": 3,
+          "title": "ANDAs: Stability Testing of Drug Substances and Products Questions and Answers",
+          "file": "fda_87051.pdf",
+          "page": 8,
+          "section": "B. Drug Master File",
+          "url": "https://www.fda.gov/media/87051/download",
+          "text": "Contains Nonbinding Recommendations 5 B. Drug Master File Q1: Please clarify the effect of the FDA stability guidance on Drug Master File (DMF) holders. Q1(i): How many months of long-term and accelerated data are required when a “Completeness Assessment” is performed on the DMF? Also, what should the DMF stability section contain for a Completeness Assessment? A1(i): To pass the Completeness Assessment, DMFs should include the stability protocol, commitments, and data demonstrating that stability studies have started. The initial and one additional time point for the accelerated studies and long-term studies are sufficient. If the DMF does not meet the recommendations under A1(ii) below at the time of the Completeness Assessment the DMF holder should amend the DMF with updated stability data to prepare for full scientific review. Q1(ii): Are stability data from three current good manufacturing practice (CGMP) batches required to be filed in the DMF to support the API retest date? Also, how many months of long-term and accelerated data are required for pilot scale batches? A1(ii): Yes. Per ICH Q1A(R2) data from formal stability studies should be provided on at least three primary batches9 and the batches should be manufactured to a minimum of pilot scale10 for the drug substance to be filed in the DMF. These batches should be made under CGMPs. The FDA stability guidance recommends 6 months of accelerated data and 6 months of long-term data for the pilot scale batches to be submitted for a full scientific review of the DMF. Additional long-term data for all three batches, as the data becomes available through the proposed retest period, should be submitted as an amendment. Q2: Will submissions to DMFs be accepted based on stability data from production scale batches? A2: Yes. Per ICH Q1A(R2), section II, A, 8, Stability Commitment (2.1.8), the submission is appropriate if satisfactory stability data from at least three production batches made under CGMP are filed in the DMF with 6 months of accelerated data and data for samples stored under long-term conditions that cover the proposed retest period. Q3: Should executed batch records for the three batches be included in the DMF submission? A3: One representative executed batch record will be sufficient. 9 “Primary batch” is defined in ICH Q1A(R2) Glossary. 10 See ICH Q1A(R2) Glossary."
+        },
+        {
+          "n": 4,
+          "title": "Completeness Assessments for Type II API DMFs Under GDUFA",
+          "file": "fda_84217.pdf",
+          "page": 8,
+          "section": "IV. COMPLETENESS ASSESSMENT OUTCOMES",
+          "url": "https://www.fda.gov/media/84217/download",
+          "text": "Contains Nonbinding Recommendations 1. Is the subject of the DMF a single API produced by one manufacturing process? The subject of a DMF should be limited to one API and one manufacturing process. If a DMF includes information on more than one API or more than one manufacturing process for an API, the DMF will be deemed incomplete. If the DMF describes multiple APIs, the DMF holder should file separate DMFs for each API. Similarly, if there are multiple manufacturing processes for an API, the DMF holder should file separate DMFs for each manufacturing process. 2. Does the DMF holder need to submit a complete update? If the DMF is in paper format and it has been five years or more since the DMF received a complete update,18 or if there have been more than five amendments to the DMF, the DMF holder should provide a complete and comprehensive update to it. If such a DMF has not received an update, FDA will consider the DMF incomplete. The DMF holder must submit a complete update for FDA to determine whether it passes the CA.19 FDA believes that the remainder of the CA Checklist is self-explanatory. IV. COMPLETENESS ASSESSMENT OUTCOMES Following the CA, FDA will find the DMF either complete or incomplete.  If the DMF is found complete, FDA will post the DMF number on a publicly available list on FDA’s Web site to indicate the DMF is available for reference by generic drug submission applicants.20  If the DMF is found incomplete, the CA findings and comments will be compiled in a GDUFA DMF Incomplete Letter to the DMF holder that explains why the DMF was deemed incomplete. Information about the CA status of a DMF, other than the lack of a public listing on the FDA’s Web site, will not be provided to anyone except the DMF holder and, as necessary, any generic drug submission applicant that the DMF holder has authorized to rely on the DMF.  To remedy a GDUFA DMF Incomplete Letter and pass the CA, the DMF holder should submit an amendment to its DMF to correct the deficiencies identified in the Incomplete Letter, or, if FDA has determined that the DMF should undergo a complete update, the DMF holder should resubmit the DMF with that update. FDA will then assess the 18 All changes must be reported as amendments. Annual reports are NOT to be used to report changes in the DMF. 19 The requirement for a complete update does not apply to the DMF if the entire DMF is in eCTD format, which always presents the DMF in its current state. The Agency highly"
+        },
+        {
+          "n": 5,
+          "title": "Drug Master Files",
+          "file": "fda_131861.pdf",
+          "page": 15,
+          "section": "1. Type II: Drug Substance, Drug Substance Intermediate, and Materials Used in",
+          "url": "https://www.fda.gov/media/131861/download",
+          "text": "and should continue to submit data from ongoing studies in a quality/stability amendment.22 480 20 See, e.g., guidances for industry Completeness Assessments for Type II API DMFs Under GDUFA and Drug Master Files for Bulk Antibiotic Drug Substances. See also draft guidance for industry Postapproval Changes to Drug Substances, which, when final, will represent FDA’s current thinking on this topic. 21 Although FDA’s approach to the use of master files in BLAs under the PHS Act largely parallels its approach to the use of DMFs in applications under the FD&C Act, there is a significant difference. A BLA holder is generally expected to have knowledge of and control over the manufacturing process for the biological product for which it has a license. For biological products in BLAs under the PHS Act, FDA has, as a scientific matter, generally not permitted applicants to incorporate information about drug substance, drug substance intermediate, or drug product by reference to a master file; rather, FDA generally expects such information to be submitted directly to the BLA. 22 See ICH guidance for industry Q1A(R2) Stability Testing of New Drug Substances and Products."
+        }
+      ],
+      "mode": "hybrid_rerank",
+      "latency_ms": {
+        "retrieve": 261,
+        "rerank": 419,
+        "generate": 3116
+      },
+      "tokens": 2821,
+      "top_score": 3.473583459854126
+    },
+    {
+      "question": "What information must be included in a supplement filed under PAC-ATLS regarding a new analytical testing laboratory site?",
+      "answer": "A supplement filed under PAC-ATLS regarding a new analytical testing laboratory site must include the following information: \n\n- A written statement confirming why a PAC-ATLS CBE supplement is appropriate, indicating that the four specified circumstances exist. [1]\n- The name and address of the new analytical testing laboratory site. [1]\n- A full description of the testing to be performed by the new facility. [1]\n- The supplement should be clearly identified in the heading and text as being filed under PAC-ATLS. [1]",
+      "abstained": false,
+      "sources": [
+        {
+          "n": 1,
+          "title": "PAC-ATLS: Postapproval Changes — Analytical Testing Laboratory Sites",
+          "file": "fda_70885.pdf",
+          "page": 4,
+          "section": "II. DISCUSSION",
+          "url": "https://www.fda.gov/media/70885/download",
+          "text": "confirm in a written statement why a PAC-ATLS CBE supplement is appropriate (i.e., the four circumstances listed above exist). The supplement should also contain the name and address of the new analytical testing laboratory site and a full description of the testing to be performed by the new facility. The supplement should be clearly identified in the heading and text as being filed under PAC-ATLS. If the proposed change in the analytical testing laboratory site does not fall within the scope of PAC-ATLS, it is recommended that the change be filed in a prior approval supplement."
+        },
+        {
+          "n": 2,
+          "title": "PAC-ATLS: Postapproval Changes — Analytical Testing Laboratory Sites",
+          "file": "fda_70885.pdf",
+          "page": 4,
+          "section": "II. DISCUSSION",
+          "url": "https://www.fda.gov/media/70885/download",
+          "text": "provide for a less burdensome notification of change, under certain circumstances, for analytical testing laboratory site changes currently requiring prior approval supplements under 21 CFR 314.70. It is not intended to eliminate the need to delay distribution for 30 days of those products subject to 21 CFR 314.70(g)(2)(ii)(A). 2 implemented under 21 CFR 314.70(d) are used, (2) all postapproval commitments made by the applicant relating to the test method(s) have been fulfilled (e.g., providing methods validation samples), (3) the new testing facility has the capability to perform the intended testing, and (4) the new testing facility has had a satisfactory current good manufacturing practice (CGMP) inspection within the past 2 years. Prior to submitting analytical testing laboratory site change supplements, an applicant should determine that the laboratory has the capability to perform the intended testing. Information to support the capability of a laboratory to perform the intended testing (e.g., comparative data, CGMP history of performing the test, appropriate standard operating principles (SOPs), equipment and personnel in place) should be available for FDA investigator review. Data demonstrating that the new testing facility can perform the analytical test(s) being transferred need not be included in the supplement, except for biological tests. In the case of biological tests, comparative data from an approved analytical testing laboratory site and the new testing facility should be included in the supplement with the exception that this information need not be submitted for the pyrogen and bacterial endotoxin tests. Information about the cGMP status of a firm may be obtained by requesting a copy of the Quality Assurance Profile (QAP) from the FDA's Freedom of Information (FOI) Office. The QAP reports information on the cGMP compliance status of firms which manufacture, package, assemble, repack, relabel or test human drugs, devices, biologics and veterinary drugs. All FOI requests must be in writing and should follow the instructions found in the reference entitled A Handbook for Requesting Information and Records from FDA. An electronic version of this reference is on the Internet at http://www.fda.gov/opacom/backgrounders/foiahand.html. When submitting a supplement for a change in an analytical testing laboratory site, the applicant should confirm in a written statement why a PAC-ATLS CBE supplement is appropriate (i.e., the four circumstances listed above exist). The supplement should also contain the name and address of the new analytical testing laboratory site and a full description of the testing to be performed by the new facility. The supplement should be clearly identified in the heading and text as being filed under PAC-ATLS. If the proposed change in the analytical testing laboratory site does not fall within"
+        },
+        {
+          "n": 3,
+          "title": "SUPAC-MR: Modified Release Solid Oral Dosage Forms Scale-Up and Postapproval Changes: Chemistry, Manufacturing, and Controls; In Vitro Dissolution Testing and In Vivo Bioequivalence Documentation",
+          "file": "fda_70956.pdf",
+          "page": 20,
+          "section": "3. Filing Documentation",
+          "url": "https://www.fda.gov/media/70956/download",
+          "text": "Common is defined as employees already working on the campus who have suitable experience with the 7 manufacturing process. 16 A stand-alone analytical testing laboratory site change may be submitted as a Changes Being Effected supplement if the new facility has a current and satisfactory cGMP compliance profile with the FDA for the type of testing operation in question. The supplement should contain a commitment to use the same test methods employed in the approved application, written certification from the testing laboratory stating that they are in conformance with cGMPs, and a full description of the testing to be performed by the testing lab. If the facility has not received a satisfactory cGMP inspection for the type of testing involved, a prior approval supplement is recommended. A. Level 1 Change 1. Definition of Level Level 1 changes consist of site changes within a single facility where the same equipment, standard operating procedures (SOPs), environmental conditions (e.g., temperature and humidity) and controls, and personnel common to both 7 manufacturing sites are used and where no changes are made to the executed batch records, except for administrative information and the location of the facility. 2. Test Documentation a. Chemistry documentation None beyond application/compendial product release requirements. b. Dissolution documentation None beyond application/compendial release requirements. c. Bioequivalence documentation None. 3. Filing Documentation Annual report."
+        },
+        {
+          "n": 4,
+          "title": "Nonsterile Semisolid Dosage Forms Scale-Up and Postapproval Changes: Chemistry, Manufacturing, and Controls; In Vitro Release Testing and In Vivo Bioequivalence Documentation",
+          "file": "fda_71141.pdf",
+          "page": 19,
+          "section": "VI. MANUFACTURING SITE",
+          "url": "https://www.fda.gov/media/71141/download",
+          "text": "16 VI. MANUFACTURING SITE Manufacturing site changes consist of changes in location in the site of manufacture, packaging/filling operations, and/or testing for both company owned and contract manufacturing facilities and do not include any other level 2 or 3 changes, e.g., changes in scale, manufacturing (including process and/or equipment), and components or composition. New manufacturing locations should have had a satisfactory cGMP inspection within the past two years. A stand-alone analytical testing laboratory site change may be submitted as a changes being effected supplement if the new facility has a current and satisfactory cGMP compliance profile with FDA for the type of testing operation in question. The supplement should contain a commitment to use the same test methods employed in the approved application, written certification from the testing laboratory stating that they are in conformance with cGMPs, and a full description of the testing to be performed by the testing lab. If the facility has not received a satisfactory cGMP inspection for the type of testing involved, a prior approval supplement is recommended. No stability data are needed for a change in a stand alone analytical facility."
+        },
+        {
+          "n": 5,
+          "title": "PAC-ATLS: Postapproval Changes — Analytical Testing Laboratory Sites",
+          "file": "fda_70885.pdf",
+          "page": 2,
+          "section": "",
+          "url": "https://www.fda.gov/media/70885/download",
+          "text": "Guidance for Industry PAC-ATLS: Postapproval Changes — Analytical Testing Laboratory Sites Additional copies are available from: Office of Training and Communications Division of Communications Management The Drug Information Branch, HFD-210 5600 Fishers Lane Rockville, MD 20857 (Tel) 301-827-4573 (Internet) http://www.fda.gov/cder/guidance/index.htm U.S. Department of Health and Human Services Food and Drug Administration Center for Drug Evaluation and Research (CDER) April 1998 CMC 10"
+        }
+      ],
+      "mode": "hybrid_rerank",
+      "latency_ms": {
+        "retrieve": 270,
+        "rerank": 356,
+        "generate": 2025
+      },
+      "tokens": 1952,
+      "top_score": 7.9031243324279785
+    },
+    {
+      "question": "What information must be included in an amendment when changing the primary API supplier?",
+      "answer": "Applicants should submit an amendment to their pending application requesting the withdrawal of the primary API supplier with the supporting information to add the new supplier just as is expected for any supplier of an API [1] . The amendment should include the dissolution data, waiver request, or other data necessary [1] .",
+      "abstained": false,
+      "sources": [
+        {
+          "n": 1,
+          "title": "Alternate Source of the Active Pharmaceutical Ingredient in Pending ANDAs",
+          "file": "fda_71321.pdf",
+          "page": 5,
+          "section": "IV. WHAT IS THE PROCEDURE FOR CHANGING THE SUPPLIER?",
+          "url": "https://www.fda.gov/media/71321/download",
+          "text": "2 precluding approval. To qualify an acceptable alternate API source for use in the bioequivalence or test batch, a new batch (and depending on the dosage form, a new in vivo bioequivalence study) based on the alternate source was requested prior to approval. III. WHEN CAN AN ALTERNATE SOURCE BE SUBSTITUTED? An ANDA applicant can propose an alternate source for the API if the applicant can assure the Agency that the specifications and test data are essentially the same as those of the API originally used in the bioequivalence or test batch. Generally, a new in vivo bioequivalence study will not be needed using the alternate source. However, applicants should provide comparative dissolution data depending on the dosage form of the proposed product. This policy conforms to existing policy regarding postapproval changes providing for alternate sources of API. To substitute an alternative source for the API, the following circumstances should exist: 1. The original API source is not being withdrawn due to deficiencies specifically relating to that API, such as: • Lack of adequate controls • Evidence of adulteration • Evidence of falsification of data in the application or identified in the pre- approval inspection If any of these situations apply, a new acceptable bioequivalence (test) batch, an in vivo bioequivalence study (if dictated by the dosage form), and comparative dissolution data for all strengths (based on the dosage form) will be needed to support the alternate source of the API (21 CFR 314.50(d)(1)(i) and (ii)). 2. The previous bioequivalence (test) batches and bioequivalence studies were acceptable except for the CGMP issues that were specific to the original API. 3. The specifications of the alternate source API are essentially the same as the original source API. IV. WHAT IS THE PROCEDURE FOR CHANGING THE SUPPLIER? Applicants should submit an amendment to their pending application requesting the withdrawal of the primary API supplier with the supporting information to add the new supplier just as is expected for any supplier of an API. The amendment should include the dissolution data, waiver request, or other data necessary (§§ 314.50(d)(1) and"
+        },
+        {
+          "n": 2,
+          "title": "INDs for Phase 2 and Phase 3 Studies Chemistry, Manufacturing, and Controls Information",
+          "file": "fda_70822.pdf",
+          "page": 18,
+          "section": "3. Characterization",
+          "url": "https://www.fda.gov/media/70822/download",
+          "text": "Contains Nonbinding Recommendations In addition to the information provided during phase 1 and phase 2, analytical procedures and acceptance criteria for assessing the quality of starting materials should be provided in an information amendment. Furthermore, a list of any new reagents, solvents, auxiliary materials, or biological raw materials should be provided in an information amendment. For critical, complex materials (e.g., monoclonal antibodies configured in affinity matrices), changes to the description of the manufacturing process and acceptance criteria should also be provided in an information amendment. In an annual report, a table listing all reagents, solvents, and catalysts should be submitted that includes (1) a reference to a quality standard for each material used and (2) the specific identity test performed upon receipt of the material. When warranted, a more comprehensive list of tests and acceptance criteria should be submitted in an annual report for special reagents (e.g., reagents for kinetic resolution, sera, enzymes, or proteins). Information should be provided in an information amendment to (1) update the information submitted in phase 1 and phase 2 regarding the origin of fermentation products or natural substances extracted from plant, human, or animal sources and (2) provide any new information to support the safety of materials of human or animal origin. d. Controls of Critical Steps and Intermediates Controls at critical steps in the synthesis or manufacturing process that ensure reaction completion, identity, purity or proper cell growth, and changes in critical controls reported during phase 2, should be described in an information amendment. For fermentation and natural source drug substances, changes to process controls that ensure performance of safety-related manufacturing steps (e.g., viral or impurity clearance) should be clearly described. Changes in controls for monitoring adventitious agents should be provided for fermentation and natural source drug substances, as appropriate. For isolated intermediates that are controlled, the analytical procedures and tentative acceptance criteria should be described in an annual report. Tentative acceptance criteria can be used to allow for flexibility in the development process but should fulfill the primary purpose of quality control. The description of the analytical procedures can be brief, and appropriate validation information should be submitted upon request. 3. Characterization Updates on the information previously provided during phase 2 should be provided in information amendments. The information amendment should include evidence to support the elucidation and characterization of the structure, which augments the information provided in phase 2. This information can include elemental analysis, 15"
+        },
+        {
+          "n": 3,
+          "title": "Alternate Source of the Active Pharmaceutical Ingredient in Pending ANDAs",
+          "file": "fda_71321.pdf",
+          "page": 4,
+          "section": "II. BACKGROUND",
+          "url": "https://www.fda.gov/media/71321/download",
+          "text": "1 Guidance for Industry1 Alternate Source of the Active Pharmaceutical Ingredient in Pending ANDAs I. INTRODUCTION This guidance is intended to describe the Office of Generic Drugs' (OGD) policy on the use of alternate sources of the active pharmaceutical ingredients (API) in unapproved abbreviated new drug applications (ANDAs). The guidance describes the circumstances under which an alternate source can be used. This guidance is intended to decrease the regulatory burden on industry and provide a more consistent approach to pre- and postapproval changes in API sources. This guidance replaces the OGD memorandum dated July 26, 1996, titled, Substitution of an Alternate Source of the New Drug Substance in Unapproved Abbreviated Applications. II. BACKGROUND In the early 1990s, if an ANDA was approvable, except for an unsatisfactory current good manufacturing practice (CGMP) inspection for the primary API supplier, the application would not be approved until the CGMP issues were resolved. In some cases, application approval was delayed because API suppliers remained unacceptable for months or even years. In other cases, a supplier would close a facility thereby 1 This guidance has been prepared by the Office of Generic Drugs (OGD) in the Office of Pharmaceutical Science in the Center for Drug Evaluation and Research (CDER) at the Food and Drug Administration (FDA). This guidance represents the Food and Drug Administration's current thinking on this topic. It does not create or confer any rights for or on any person and does not operate to bind FDA or the public. An alternative approach may be used if such approach satisfies the requirements of the applicable statutes and regulations."
+        },
+        {
+          "n": 4,
+          "title": "Submission of Quality Metrics Data",
+          "file": "fda_93012.pdf",
+          "page": 20,
+          "section": "B. Quality Metric Reporters List",
+          "url": "https://www.fda.gov/media/93012/download",
+          "text": "Draft – Not for Implementation Contains Nonbinding Recommendations 17 pharmacies, hospitals, or other sellers or dispensers of the drug product to patients or 581 consumers.43 582 583 Long-term testing – Stability studies under the recommended storage condition for the retest 584 period or shelf life proposed (or approved) for labeling.44 585 586 Lot – a batch, or a specific identified portion of a batch, having uniform character and quality 587 within specified limits; or, in the case of a drug product produced by continuous process, it is a 588 specific identified amount produced in a unit of time or quantity in a manner that assures its 589 having uniform character and quality within specified limits.45 590 591 Accepted Lot – a started lot which has been released for distribution or for the next stage 592 of processing. If the lot is released with an unexpectedly low yield due to an assignable 593 root cause and the associated investigation supports the release of the lot, it should be 594 considered an accepted lot.46 Investigations into low yield results should be thorough and 595 managed by the quality unit. If a lot number is closed, the lot is transferred to a new lot 596 number, and subsequently released, only the original lot should be counted. An accepted 597 lot should be counted on the day of the final disposition decision. It may be possible that 598 an accepted lot is no longer considered accepted (e.g., a stability failure, a quality 599 problem identified by a contract packager, or in the marketplace). In this case, the lot 600 should no longer be counted as an accepted lot. If the change in disposition decision is 601 after submission of quality data, the reporter may submit an amendment and it would be 602 helpful if the amendment is available for discussion during a future on-site inspection. 603 604 Started Lot – a lot intended for commercial use for which the manufacturer has issued a 605 lot number, physically charged API (for finished drug manufacturers) or primary starting 606 materials (for API manufacturers), and there will be a disposition decision.47 If the 607 manufacturing spans multiple time segments (quarters), the started lot should be counted 608 when the lot number is issued or the API or primary starting material is physically 609 charged. If unique lot numbers are issued for different packaging configurations, each lot 610 number should be counted. 611 612 43 See 21 CFR 207.1 (effective November 29, 2016). 44 See FDA guidance for industry Q1A(R2) Stability Testing of New Drug Substances and Products. 45 See 21 CFR 210.3(b)(10). 46 For example:"
+        },
+        {
+          "n": 5,
+          "title": "Review of Drug Master Files in Advance of Certain ANDA Submissions Under GDUFA",
+          "file": "fda_162019.pdf",
+          "page": 9,
+          "section": "8. (i). For an original ANDA, an ANDA amendment containing a response to a Complete",
+          "url": "https://www.fda.gov/media/162019/download",
+          "text": "an ANDA amendment containing a response to a CRL which references a new original DMF, an amendment seeking approval of an ANDA that previously received a tentative approval that references a new original DMF, or a PAS to add a new API source, provide the ANDA number and the authorized party. 22 For drug shortage or products that could help address a public health emergency, a request to waive this condition may be included in the cover letter when the DMF holder is unable to provide the request 6 months in advance. 23 FDA strongly encourages DMF holders to communicate with their customers (applicants) regarding the proper justification for the prior assessment request."
+        }
+      ],
+      "mode": "hybrid_rerank",
+      "latency_ms": {
+        "retrieve": 620,
+        "rerank": 440,
+        "generate": 1209
+      },
+      "tokens": 2656,
+      "top_score": 1.8172554969787598
+    },
+    {
+      "question": "What types of assessments should an applicant conduct when incorporating a PCID into an already approved solid oral dosage form?",
+      "answer": "When an applicant proposes to incorporate a PCID into an already approved solid oral dosage form (SODF), they should conduct certain assessments comparing the product without the PCID and with the PCID. [1] The recommended assessments include:\n\n- Analyses to determine whether the impurity profile of the drug product has been altered by the addition of the PCID, either through the presence of new impurities or increased levels of previously detected impurities. [1]\n- Evaluations of dissolution profiles if the addition of the PCID has the potential to significantly affect drug release rates. [1]\n- Long-term and accelerated stability studies to evaluate impurity formation and the effect of the PCID on the dissolution profile. [1]\n- An assessment to ascertain whether any analytical procedures should be revalidated as a consequence of adding the PCID. [1]",
+      "abstained": false,
+      "sources": [
+        {
+          "n": 1,
+          "title": "Incorporation of Physical-Chemical Identifiers into Solid Oral Dosage Form Drug Products for Anticounterfeiting",
+          "file": "fda_116720.pdf",
+          "page": 8,
+          "section": "V. DETERMINING REPORTING CATEGORY FOR POSTAPPROVAL CHANGES",
+          "url": "https://www.fda.gov/media/116720/download",
+          "text": "Contains Nonbinding Recommendations 5 information would be expected for a PCID, which is a permissible direct food additive, a food substance that is GRAS, or listed in the IIG, than for a novel PCID. B. Documentation Regarding Incorporation of PCIDs into Solid Oral Dosage Forms to be Included in any Postapproval Regulatory Submission When an applicant proposes to incorporate a PCID into an SODF that has already been approved and marketed without the PCID, we expect that the applicant will be able to conduct certain assessments comparing the product without the PCID and with the PCID. Assessments of impurity profile, stability, and dissolution data as described below may be sufficient to address item 10 in the list in section IV, A above. We recommend that such applicants provide documentation regarding the assessments described below in the appropriate section of any postapproval regulatory submission proposing the incorporation of a PCID in a SODF: • The applicant should perform analyses to determine whether the impurity profile of the drug product has been altered by the addition of the PCID, either through the presence of new impurities or increased levels of previously detected impurities. To prepare your submission in accordance with 21 CFR 314.70, FDA suggests that applicants follow the recommendations in the International Conference on Harmonisation guidance entitled “Q3B(R2) Impurities in New Drug Products”12 regarding the reporting, identification, and qualification thresholds, even if the PCID is a permissible direct food additive, a food substance that is GRAS, or listed in the IIG. • If the addition of the PCID to the SODF has the potential to significantly affect drug release rates, FDA recommends that applicants conduct evaluations of dissolution profiles. The applicant should perform dissolution testing using methods and apparatus specified in the approved application. Where applicable, the submission should include a statistical comparative assessment of multipoint dissolution profiles for the prechange and postchange batches obtained in one or more dissolution media simulating physiologically-relevant conditions. • The applicant should use long-term and accelerated stability studies to evaluate impurity formation and the effect of the PCID on the dissolution profile. One should conduct such stability studies through the drug product expiration date, although the studies need not be completed prior to submission of the change. The initial report of the change, whether in an annual report or supplemental application, should include the most current stability data, and the applicant should continue to provide updated data in subsequent annual reports. The applicant should also ascertain whether any analytical procedures should be revalidated as a consequence of adding the PCID. V. DETERMINING REPORTING CATEGORY FOR POSTAPPROVAL CHANGES TO INCORPORATE PCIDs INTO SOL"
+        },
+        {
+          "n": 2,
+          "title": "Incorporation of Physical-Chemical Identifiers into Solid Oral Dosage Form Drug Products for Anticounterfeiting",
+          "file": "fda_116720.pdf",
+          "page": 7,
+          "section": "11. A summary of a product quality and performance risk assessment associated with the",
+          "url": "https://www.fda.gov/media/116720/download",
+          "text": "Contains Nonbinding Recommendations 4 potential impact on drug product release rate and stability should be evaluated by the applicant prior to incorporating a PCID into an SODF-MR, regardless of the location of the PCID relative to the drug substance and release-controlling excipients. IV. SUPPORTING DOCUMENTATION TO ADDRESS THE PROPOSED INCORPORATION OF PCIDs IN SOLID ORAL DOSAGE FORMS Section A below describes FDA’s recommendations for documentation to be submitted both by applicants proposing to incorporate PCIDs into new SODFs in an NDA or ANDA for initial approval of a drug product and by applicants proposing to incorporate PCIDs into SODFs as a postapproval change. In addition, as described in section B below, FDA recommends that applicants proposing to incorporate PCIDs into SODFs as a postapproval change submit certain additional documentation. A. Documentation Regarding Incorporation of PCIDs into Solid Oral Dosage Forms to be Included in any Premarketing or Postapproval Regulatory Submission FDA recommends that applicants include the following information in appropriate sections of any premarketing or postapproval regulatory submission proposing the incorporation of a PCID in a SODF: 1. Chemical composition (names and relative amounts of each component) of the PCID. 2. Rationale for selection and incorporation of the PCID and description of how the PCID is integrated into the design of the SODF. 3. An illustration showing the location of the PCID in the SODF, unless the location can be easily explained without the use of an illustration. 4. Relevant physical-chemical attributes of the PCID (e.g., those relating to identity, strength, quality and purity) including those attributes that make the material useful as a PCID. 5. Specification10 for the PCID. 6. Information on the impurities that may be present in the PCID. 7. Justification for safety of the PCID including any toxicological assessment. 8. Information on product development pertaining to incorporation of the PCID. (This information should include any study conducted during development to assess compatibility of a PCID with other formulation components.) 9. Description of manufacturing steps and controls associated with the incorporation of the PCID in the drug product. 10. Assurance and verification of quality, performance, and stability of the drug product containing the PCID.11 11. A summary of a product quality and performance risk assessment associated with the incorporation of the PCID. The amount of information provided for a PCID will depend on its pharmacological and toxicological characteristics as well as the design of the SODF. For example, less 10 The term specification is defined in FDA’s regulations at 21 CFR 314.3"
+        },
+        {
+          "n": 3,
+          "title": "Incorporation of Physical-Chemical Identifiers into Solid Oral Dosage Form Drug Products for Anticounterfeiting",
+          "file": "fda_116720.pdf",
+          "page": 8,
+          "section": "V. DETERMINING REPORTING CATEGORY FOR POSTAPPROVAL CHANGES",
+          "url": "https://www.fda.gov/media/116720/download",
+          "text": "submission of the change. The initial report of the change, whether in an annual report or supplemental application, should include the most current stability data, and the applicant should continue to provide updated data in subsequent annual reports. The applicant should also ascertain whether any analytical procedures should be revalidated as a consequence of adding the PCID. V. DETERMINING REPORTING CATEGORY FOR POSTAPPROVAL CHANGES TO INCORPORATE PCIDs INTO SOLID ORAL DOSAGE FORMS Applicants that propose to incorporate a PCID into a SODF as a postapproval change should report the change in a prior approval supplement, a changes being effected (CBE-30) 12 This guidance is available on FDA’s website. See footnote 2."
+        },
+        {
+          "n": 4,
+          "title": "Incorporation of Physical-Chemical Identifiers into Solid Oral Dosage Form Drug Products for Anticounterfeiting",
+          "file": "fda_116720.pdf",
+          "page": 9,
+          "section": "B. Labeling",
+          "url": "https://www.fda.gov/media/116720/download",
+          "text": "Contains Nonbinding Recommendations 6 supplement, or an annual report according to the recommendations described in section A below.13 Section B below describes our recommendations regarding revising the labeling of the SODF to indicate that a PCID has been incorporated. A. Reporting Categories The applicant should perform a risk assessment to determine the appropriate reporting category and type of drug product testing needed to evaluate the proposed change on a case-by-case basis, regardless of previous use of the same PCID in other SODF drug products. 1. Prior Approval Supplement If the incorporation of a PCID in a SODF would have a substantial potential to have an adverse effect on the identity, strength, quality, purity, or potency of a drug product, the applicant may not market the drug product with the PCID unless a prior approval supplement is submitted and approved.14 Examples of situations in which an applicant should submit a prior approval supplement include, but are not limited to, when a substance in a proposed PCID is not a permissible food additive, a food substance that is GRAS, or an inactive ingredient used in a CDER-approved SODF (as indicated by IIG), or if it poses the risk of an adverse reaction in patients. In such circumstances, FDA encourages the applicant to contact the appropriate clinical review division for guidance on how to provide a toxicological assessment to the Agency. 2. Changes Being Effected Supplement If the incorporation of a PCID in a SODF would have a moderate potential to have an adverse effect on the identity, strength, quality, purity, or potency of a drug product, the applicant should submit a CBE-30 supplement at least 30 days before distribution of the drug product made using the change.15 Examples of situations in which an applicant should submit a CBE-30 include, but are not limited to, a situation in which the applicant proposes to add a PCID (which is not a PCID for which a prior approval supplement should be submitted) to a core section of the SODF or to a section of an SODF-MR that contains a release-controlling excipient. 3. Annual Report If the incorporation of a PCID in a SODF would have a minimal potential to have an adverse effect on the identity, strength, quality, purity, or potency of a drug product, the applicant should describe the addition of a PCID to the drug product in its next annual report.16 B. Labeling Applicants should review the statute and all regulations to determine how the incorporation of a PCID may impact the labeling of their drug. FDA does not intend to object if ingredients used as PCIDs are not included in the list of ingredients in a drug's labeling. If the"
+        },
+        {
+          "n": 5,
+          "title": "Incorporation of Physical-Chemical Identifiers into Solid Oral Dosage Form Drug Products for Anticounterfeiting",
+          "file": "fda_116720.pdf",
+          "page": 4,
+          "section": "I. INTRODUCTION",
+          "url": "https://www.fda.gov/media/116720/download",
+          "text": "Contains Nonbinding Recommendations 1 Guidance for Industry1 Incorporation of Physical-Chemical Identifiers into Solid Oral Dosage Form Drug Products for Anticounterfeiting This guidance represents the Food and Drug Administration's (FDA's) current thinking on this topic. It does not create or confer any rights for or on any person and does not operate to bind FDA or the public. You can use an alternative approach if the approach satisfies the requirements of the applicable statutes and regulations. If you want to discuss an alternative approach, contact the FDA staff responsible for implementing this guidance. If you cannot identify the appropriate FDA staff, call the appropriate number listed on the title page of this guidance. I. INTRODUCTION This document is intended to provide guidance to pharmaceutical manufacturers who want to use physical-chemical identifiers (PCIDs) in solid oral dosage forms (SODFs). A PCID is a substance or combination of substances possessing a unique physical or chemical property that unequivocally identifies and authenticates a drug product or dosage form. This guidance provides recommendations to pharmaceutical manufacturers on (1) design considerations for incorporating PCIDS into SODFs, (2) supporting documentation to be submitted in new drug applications (NDAs) and abbreviated new drug applications (ANDAs) to address the proposed incorporation of PCIDs in SODFs, (3) supporting documentation to be submitted in postapproval submissions to report or request approval to incorporate PCIDs into SODFs, and (4) procedures for reporting or requesting approval to incorporate PCIDs into SODFs as a postapproval change. The incorporation of components or features used in radiofrequency identification for drug products is outside the scope of this guidance. In addition, this guidance does not apply to manufacturing or formulation changes, made in conjunction with the addition of a PCID, that go beyond simply inserting the PCID into a blending or mixing operation (e.g., adding a PCID to a non-functional tablet film coating is covered by this guidance, but adding a non-functional film coating that contains a PCID to a previously uncoated tablet involves manufacturing changes that are not covered by this guidance). The incorporation of a PCID into the packaging or labeling is not covered in this guidance. Other guidance documents, which may be applicable to proposed changes outside the scope of this guidance, are located on FDA’s guidance Web site2 and should be consulted to help to 1 This guidance has been prepared by the Office of New Drug Quality Assessment, Office of Pharmaceutical Science in the Center for Drug Evaluation and Research (CDER) at the Food and Drug Administration. 2 CDER guidance documents can be found on the Internet at http://www.fda.gov/Drugs/GuidanceCompliance"
+        }
+      ],
+      "mode": "hybrid_rerank",
+      "latency_ms": {
+        "retrieve": 270,
+        "rerank": 403,
+        "generate": 2553
+      },
+      "tokens": 3211,
+      "top_score": 6.246277809143066
+    },
+    {
+      "question": "What does ICH Q7 require for equipment cleaning?",
+      "answer": "I don't have enough information in the provided documents to answer this question.",
+      "abstained": true,
+      "sources": [],
+      "mode": "hybrid_rerank",
+      "latency_ms": {
+        "retrieve": 221,
+        "rerank": 460,
+        "generate": 1534
+      },
+      "tokens": 2630,
+      "top_score": -0.0005644708871841431
+    },
+    {
+      "question": "What are FDA's CMC recommendations for 3D-printed (additively manufactured) tablets?",
+      "answer": "I don't have enough information in the provided documents to answer this question.",
+      "abstained": true,
+      "sources": [],
+      "mode": "hybrid_rerank",
+      "latency_ms": {
+        "retrieve": 266,
+        "rerank": 319,
+        "generate": 738
+      },
+      "tokens": 3311,
+      "top_score": 0.34336864948272705
+    }
+  ]
+}

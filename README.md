@@ -257,6 +257,8 @@ npm run dev        # open http://localhost:5173
 
 A lighter Streamlit version is also included: `streamlit run app.py`.
 
+**Online demo.** GitHub Pages can only serve static files, so the online demo is a build of the same React app that reads saved answers instead of calling the Python API. The answers in [`web/public/demo/`](web/public/demo/) are real output from the pipeline, produced by `python -m scripts.build_demo_data`; [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes the demo build (`npm run build:demo`). Run it locally to ask anything.
+
 The parsed text, chunks, and vector store are already in [`data/`](data/). To rebuild them from the PDFs: `python -m ingest.parse`, then `python -m ingest.chunk`, then `python -m ingest.embed`.
 
 The first `hybrid_rerank` run downloads the cross-encoder (~90 MB) and caches it.
