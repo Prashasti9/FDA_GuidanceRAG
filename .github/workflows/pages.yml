@@ -47,11 +47,13 @@ jobs:
           npm ci
           npm run build:demo -- --base=/${{ github.event.repository.name }}/
 
-      - uses: actions/configure-pages@v6
+      - uses: actions/configure-pages@v5
 
-      - uses: actions/upload-pages-artifact@v5
+      # v4 pair, as in GitHub's docs: upload-pages-artifact@v5 + deploy-pages@v5
+      # failed with "No artifacts named github-pages were found".
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: web/dist
 
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
