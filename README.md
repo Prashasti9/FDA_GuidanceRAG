@@ -13,6 +13,8 @@
 
 **Recall@5 92%** · **Faithfulness 0.98** · **12/12 unanswerable questions refused** · **CI blocks regressions**
 
+**[▶ Try the live demo](https://prashasti9.github.io/FDA_GuidanceRAG/)** · saved answers from the real system; run it locally to ask anything
+
 </div>
 
 ---
@@ -32,9 +34,9 @@ That's a **RAG system** (Retrieval-Augmented Generation). The interesting part o
 ## 👀 See it in action
 
 <p align="center">
-  <img src="docs/app-answer.png" alt="The web app answering a question about supplements for major manufacturing changes: five source cards with real document titles and page numbers, and an answer with a numbered citation after each sentence" width="860"/>
+  <a href="https://prashasti9.github.io/FDA_GuidanceRAG/"><img src="docs/demo.gif" alt="A short recording of the web app: asking about supplements for major manufacturing changes, getting an answer with a citation after each sentence, opening citation 1 to read the source passage, then asking about ICH Q7 and getting a 'Not in the documents' refusal" width="860"/></a>
 </p>
-<p align="center"><b>A cited answer.</b> Sources first, with the real document title and page; every sentence ends with a citation.</p>
+<p align="center"><b>A 15-second tour.</b> Ask a question, get an answer with a citation on every sentence, click a citation to read the exact passage, and watch it refuse a question the documents can't answer.</p>
 
 <table>
 <tr>
@@ -257,7 +259,7 @@ npm run dev        # open http://localhost:5173
 
 A lighter Streamlit version is also included: `streamlit run app.py`.
 
-**Online demo.** GitHub Pages can only serve static files, so the online demo is a build of the same React app that reads saved answers instead of calling the Python API. The answers in [`web/public/demo/`](web/public/demo/) are real output from the pipeline, produced by `python -m scripts.build_demo_data`; [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes the demo build (`npm run build:demo`). Run it locally to ask anything.
+**Online demo.** GitHub Pages can only serve static files, so the online demo is a build of the same React app that reads saved answers instead of calling the Python API. The answers in [`web/public/demo/`](web/public/demo/) are real output from the pipeline, produced by `python -m scripts.build_demo_data`; [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes the demo build (`npm run build:demo`). **[Try it here](https://prashasti9.github.io/FDA_GuidanceRAG/)**, or run it locally to ask anything.
 
 The parsed text, chunks, and vector store are already in [`data/`](data/). To rebuild them from the PDFs: `python -m ingest.parse`, then `python -m ingest.chunk`, then `python -m ingest.embed`.
 
